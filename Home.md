@@ -1,5 +1,5 @@
 * [[Getting Started|Getting Started]]
-* Common Problems
-* Exception Handling
-* Numpy Usage
-* Related Projects
+* [[Common Problems|Common Problems]]
+* [[Exception Handling|Exception Handling]]
+* [[Numpy Usage|Numpy Usage]]
+* [[Related Projects|Related Projects]]
