@@ -1,14 +1,14 @@
 *Since Jep 3.0*
 
-# Building Jep
+##Building Jep
 If you cloned or downloaded the Jep source, you will need to build Jep.  Simply run
 
     python setup.py build
 
 If the build succeeds it will create a directory jep/build which will contain a jep.jar and the compiled C library of Jep, typically named jep.so or jep.dll depending on your platform.
 
-# Installing Jep
-There are multiple ways to install Jep:
+##Installing Jep
+There are multiple ways to install Jep, sorted in order of least involved to most involved:
 
 1. If you used _pip install jep_, Jep should already be built and installed.
 1. If you built the source yourself, you can run _python setup.py install_ to install Jep to the standard dirs.
@@ -17,7 +17,7 @@ There are multiple ways to install Jep:
   * The shared library (jep.so or jep.dll) is accessible by the Java process (typically through -Djava.library.path or the environment variable LD_LIBRARY_PATH)
   * The jep python files (hook.py, version.py, etc) are accessible by Python (typically by placing them in the site-packages/jep directory).
 
-# Example Code
+##Example Code
 Using Jep in your application is designed to be easy to intermix Java and Python objects.
 
 ```java
