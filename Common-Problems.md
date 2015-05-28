@@ -11,10 +11,5 @@ This error informs you that the Java process cannot find Jep's built C library. 
 See http://stackoverflow.com/questions/20038789/default-java-library-path for more information.
 
 
-### Fatal Python error
-This error is usually seen when there are multiple versions of Python installed on a system.  To correct the problem, ensure that the environment variables `PATH` and `LD_LIBRARY_PATH` are consistent (ie both referencing the same install of python).
-
-
-###TODO
-1. Get exact wording of errors
-2. Add section on LD_PRELOAD
+### Fatal Python error: PyThreadState_Get: no current thread
+This error is usually on *nix systems when LD_PRELOAD needs to be set.  This is more likely to be encountered if the libjep.so is in a separate location from the python library.  LD_PRELOAD should be set to the specific python library, such as `EXPORT LD_PRELOAD="/absolute/path/to/libpython2.7.so"`.  See the jep script produced by setup.py for your platform for the correct settings.
