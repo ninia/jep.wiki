@@ -8,7 +8,7 @@ If you cloned or downloaded the Jep source, you will need to build Jep.  Simply 
 If the build succeeds it will create a directory jep/build which will contain a jep.jar and the compiled C library of Jep, typically named jep.so or jep.dll depending on your platform.
 
 ##Installing Jep
-There are multiple ways to install Jep, sorted in order of least involved to most involved:
+There are multiple ways to install Jep, in order of least involved to most involved:
 
 1. If you used _pip install jep_, Jep should already be built and installed.
 1. If you built the source yourself, you can run _python setup.py install_ to install Jep to the standard dirs.
@@ -26,5 +26,8 @@ try(Jep jep = new Jep(false)) {
     jep.eval("s = 'Hello World'");
     jep.eval("System.out.println(s)";
     jep.eval("print(s[1:7])");
+    jep.eval("x = 4 + 5");
+    int x = (Integer) jep.getValue("x");
+    System.out.println("x = " + x);
 }
 ```
