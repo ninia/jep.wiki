@@ -18,7 +18,7 @@ except ImportError as ie:
    from java.util import ArrayList
 ```
 
-The currently supported Java types and their equivalent Python exceptions are:
+The Java types that support this with their equivalent Python exceptions are:
 * ClassNotFoundException -> ImportError
 * IndexOutOfBoundsException -> IndexError
 * IOException -> IOError
