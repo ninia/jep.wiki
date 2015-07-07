@@ -7,13 +7,13 @@ Sending a Java primitive array into Python as a `numpy.ndarray` is easy using th
 
 ```java
 try(Jep jep = new Jep(false)) {
-   float[] f = new float[] { 1.0f, 2.1f, 3.3f, 4.5f, 5.6f, 6.7f, 7.1f, 8.2f, 9.1f };
-   NDArray<float[]> nd = new NDArray<>(f, 3, 3);
+   float[] f = new float[] { 1.0f, 2.1f, 3.3f, 4.5f, 5.6f, 6.7f };
+   NDArray<float[]> nd = new NDArray<>(f, 3, 2);
    jep.set("x", nd);
 }
 ```
 
-Inside the interpreter, the variable named x will be a `numpy.ndarray` with shape (3,3) and dtype float32.  If a Java method signature contains an `NDArray`, it will also be transformed when crossing between the languages.  For example:
+Inside the interpreter, the variable named x will be a `numpy.ndarray` with shape (3,2) and dtype float32.  If a Java method signature contains an `NDArray`, it will also be transformed when crossing between the languages.  For example:
 
 ```java
 /**
