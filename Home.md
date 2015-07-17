@@ -3,6 +3,7 @@
 * [[How Jep Works|How Jep Works]]
 * [[Exception Handling|Exception Handling]]
 * [[Numpy Usage|Numpy Usage]]
+* [[Performance Considerations|Performance Considerations]]
 * Operating System Specifics
     * [[Linux|Linux]] (and other *nix)
     * [[OS X|OS X]]
