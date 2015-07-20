@@ -51,7 +51,7 @@ try(Jep jep = new Jep(false)) {
 ```
 
 ### Speed
-Starting and stopping Python sub-interpreters, while fast, is relatively slow in comparison to using an already initialized interpreter.  This becomes even more noticeable as the number of modules that get imported into the sub-interpreter grows.  In these cases you should strongly consider retaining your Jep instances (ie Python sub-interpreters) and reusing them.
+Starting and stopping Python sub-interpreters, while fast, is relatively slow in comparison to using an already initialized sub-interpreter.  This becomes even more noticeable as the number of modules that get imported into the sub-interpreter grows.  In these cases you should strongly consider retaining your Jep instances (ie Python sub-interpreters) and reusing them.
 
 ### Efficiency
-Jep requires that the thread that initializes the interpreter is the same thread for any operations on the interpreter.  If you want to reuse Jep instances for speed or stateful reasons, and you also want to multithread your calls to Python, a useful technique is to pool Jep instances/Python sub-interpreters.  An accompanying factory class can create and initialize your Jep instances on demand for the pool, and you can limit the number of threads in the pool to ensure that the Python components do not overwhelm the rest of the system.
+Jep requires that the thread that initializes the sub-interpreter is the same thread for any operations on the sub-interpreter.  If you want to reuse Jep instances for speed or stateful reasons, and you also want to multithread your calls to Python, a useful technique is to pool Jep instances/Python sub-interpreters.  An accompanying factory class can create and initialize your Jep instances on demand for the pool, and you can limit the number of threads in the pool to ensure that the Python components do not overwhelm the rest of the system.
