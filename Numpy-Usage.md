@@ -44,7 +44,7 @@ public void setFloatData(float[] dataFromPython) {
 }
 ```
 
-In these scenarios the information about the ndarray dimensions will not be sent along.
+In this scenario the information about the ndarray dimensions will not be sent along.
 
 ###Direct memory support
 Jep does not support direct memory sharing between numpy and Java, therefore changes in the array in one language are **not** reflected in the array in the other language.  Currently all numpy <-> Java operations are completed with a memcpy().  We are looking at adding direct memory support in a future release.
