@@ -1,7 +1,7 @@
 *Since Jep 3.0*
 
 ### Dependencies
-Jep requires that the following dependencies be installed before it can be built and run.
+Jep requires that the following dependencies be installed before it can be built and run:
 * JDK >= 1.6
 * Python >= 2.6
 
