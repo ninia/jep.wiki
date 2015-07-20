@@ -1,7 +1,7 @@
 Jep is used on production systems that run significant amounts of Python in servers aiming for 99.999% uptime.  In these situations there are some recommended best practices.
 
 ### Memory management
-You can leak Python objects (_or Java objects in Python!_) if you continually create new variables in the global sub-interpreter scope.  There's a few different techniques you can use to ensure this doesn't happen.  In no particular order:
+You can leak Python objects (_or Java objects in Python!_) if you continually create new variables in a sub-interpreter's global scope.  There's a few different techniques you can use to ensure this doesn't happen.  In no particular order:
 
 * Execute most of your Python code in functions, so any variables created exist only temporarily in local scope.  The Python garbage collector will take care of variables after they go out of scope.  For example:
 ```python
