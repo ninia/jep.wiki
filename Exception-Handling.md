@@ -7,7 +7,7 @@ The Jep interpreter frequently checks for exceptions to prevent the native code 
 1. Jep attempts to use the traceback module to build a stack trace of the Python code.  If successful, it will use the Python traceback information to emulate Java StackTraceElements for a more complete picture of the trace to the error.
 1. Jep will then throw the JepException out of the interpreter back to the calling Java code.
 
-Note: Prior to Jep 3.3, Jep would throw a JepException but not include stacktrace/traceback information.
+Prior to Jep 3.3, Jep would throw a JepException but not include stacktrace/traceback information.
 
 
 ## Catching Java exceptions in Python
