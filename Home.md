@@ -8,4 +8,5 @@
     * [[Linux|Linux]] (and other *nix)
     * [[OS X|OS X]]
     * [[Windows|Windows]]
+* [[Package Compatibility|Package Compatibility]]
 * [[Related Projects|Related Projects]]
