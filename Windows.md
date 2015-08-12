@@ -37,7 +37,10 @@ The official Python was built with Microsoft Visual Studio Express 2008, so you 
 If you want to build 64-bit, you will need another install.
 
 1. You need to download the [Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1](http://www.microsoft.com/en-us/download/details.aspx?id=3138).  It is very important that you use this download with .NET Framework 3.5, the installer with .NET Framework 4 will not work as it assumes Visual Studio 2010.
-2. When you run the installer, it will prompt you about what to install.  You need to install the _Visual C++ Compilers_ and _Windows Headers and Libraries_.
+2. When you run the installer, it will prompt you about what to install.  You need to install the following:
+   * Windows Headers and Libraries
+   * Visual C++ Compilers
+   * Win32 Development Tools (under Windows Development Tools)
 3. Copy `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvars64.bat` to `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\amd64\vcvarsamd64.bat`.
 
 To be continued....
