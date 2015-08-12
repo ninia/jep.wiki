@@ -17,3 +17,48 @@ The setup.py build should produce a jep.pyd file and rename it to jep.dll.  [pyd
 
 
 **Alternative (_deprecated_) build**: Open Jep as a project in Microsoft Visual Studio and build within Visual Studio.  The [windows](https://github.com/mrj0/jep/tree/master/windows) directory exists to support this alternative.  If using a version of Jep prior to 3.3, this is the recommended way to build on Windows.
+
+
+# Work In Progress
+This section is a work in progress.  To date I know of three people who have pulled this off: Dave, Gunther, and Nikolas.  I am attempting to follow all the steps and document them myself.  Do not consider this section as official at this time as I have not successfully built on Windows.  ~Nate
+
+CPython extensions generally need to be built with the same compiler that built Python. That's usually MSVC, and MSVC needs to be installed prior to building Jep, but sadly it's not that simple.  You must build with very specific versions of MSVC for this to work correctly.  And you must install extra packs if you want 64-bit.  To think that you once thought building for Linux could be difficult, and then you tried to build CPython extensions for Windows.
+
+Any deviation from this (i.e. MinGW or a different version of MSVC) is at your own risk.  If you manage to successfully build with variations **and** have a working and stable Jep, we'd love to hear about it.
+
+The steps are different depending on if you want to build Jep for Python 2 or Python 3.
+
+## Python 2
+The official Python was built with Microsoft Visual Studio Express 2008, so you should build Jep with that.  It is freely available and also known as MSVC 9.0.  Finding a download link can be difficult, here are some that are working:
+* https://www.microsoft.com/en-us/download/confirmation.aspx?id=10986
+* http://go.microsoft.com/?linkid=7729279
+
+### 64-bit
+If you want to build 64-bit, you will need another install.
+
+1. You need to download the [Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1](http://www.microsoft.com/en-us/download/details.aspx?id=3138).  It is very important that you use this download with .NET Framework 3.5, the installer with .NET Framework 4 will not work as it assumes Visual Studio 2010.
+2. When you run the installer, it will prompt you about what to install.  You need to install the _Visual C++ Compilers_ and _Windows Headers and Libraries_.
+3. Copy `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvars64.bat` to `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\amd64\vcvarsamd64.bat`.
+
+To be continued....
+
+
+## Python 3
+TODO Note I'm trying to get Python 2 working first....everything below here is placeholder notes...
+
+The official Python was built with Microsoft Visual Studio Express 2010, so you should build Jep with that.  It is freely available and also known as MSVC 10.0.  Finding a download link can be difficult, here are some that are working:
+* http://www.microsoft.com/en-us/download/details.aspx?id=23691  (TODO: test?  this right?)
+
+### 64-bit
+If you want to build 64-bit, you may need another install.  TODO still needs tested/investigated
+
+1. You may (??) need to download the [Microsoft Windows SDK for Windows 7 and .NET Framework 4.0 SP1](http://www.microsoft.com/en-us/download/details.aspx?id=3138).
+
+
+To be continued....
+
+## Further Help
+Should you diverge from this path, or get stuck, someone else may have run into the same problems as you.  The following stack overflow pages are quite useful for trying to build CPython extensions on Windows:
+* http://stackoverflow.com/questions/2817869/error-unable-to-find-vcvarsall-bat
+* http://stackoverflow.com/questions/13596407/errors-while-building-installing-c-module-for-python-2-7
+* http://stackoverflow.com/questions/23691564/running-cython-in-windows-x64-fatal-error-c1083-cannot-open-include-file-ba
