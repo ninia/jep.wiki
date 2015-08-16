@@ -43,8 +43,17 @@ If you want to build 64-bit, you will need another install.
    * Win32 Development Tools (under Windows Development Tools)
 3. Copy `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvars64.bat` to `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\amd64\vcvarsamd64.bat`.
 
-To be continued....
+### Build
+By now you should be ready to build.  You might want to make a `virtualenv` to keep things isolated, and if you wanted numpy support you should have already installed it.  An easy way to get a numpy install working on Windows is to download the wheel from this page: http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy
+If you want to install the wheel, use `pip install --no-index --find-links=${dir/containing/wheel}`.
 
+To run the build, from the jep dir use `python setup.py build`.  If all goes well you will end up with a build dir with some jars and a jep.pyd file.  Running `python setup.py install` will place the files in their appropriate locations.
+* jep python files will be installed to Python's Lib/site-packages/jep
+* jep jar will be installed to python's Lib/site-packages/jep
+* jep.pyd will be renamed jep.dll and installed to Python's Lib/site-packages/jep
+* jep.bat will be installed to Python's Scripts dir
+
+You should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.
 
 ## Python 3
 TODO Note I'm trying to get Python 2 working first....everything below here is placeholder notes...
