@@ -56,16 +56,21 @@ To run the build, from the jep dir use `python setup.py build`.  If all goes wel
 Now you should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.
 
 ## Python 3
-TODO Note I'm trying to get Python 2 working first....everything below here is placeholder notes...
-
 The official Python was built with Microsoft Visual Studio Express 2010, so you should build Jep with that.  It is freely available and also known as MSVC 10.0.  Finding a download link can be difficult, here are some that are working:
-* http://www.microsoft.com/en-us/download/details.aspx?id=23691
+* http://microsoft-visual-cpp-express.soft32.com/ (smaller, just what you need)
+* http://download.microsoft.com/download/1/E/5/1E5F1C0A-0D5B-426A-A603-1798B951DDAE/VS2010Express1.iso
+* http://getintopc.com/softwares/development/visual-studio-express-2010-edition-free-download/
 
 ### 64-bit
-If you want to build 64-bit, you may need another install.  TODO still needs tested/investigated
+If you want to build 64-bit, you may need more installs.
 
-1. You may (??) need to download the [Microsoft Windows SDK for Windows 7 and .NET Framework 4.0 SP1](http://www.microsoft.com/en-us/download/details.aspx?id=3138).
-
+1. You need to download the [Microsoft Windows SDK for Windows 7 and .NET Framework 4](http://www.microsoft.com/en-us/download/details.aspx?id=3138).  It is very important that you use this download with .NET Framework 4, the installer with .NET Framework 3.5 will not work as it assumes Visual Studio 2008.
+2. When you run the installer, it will prompt you about what to install.  You need to install the following:
+   * Windows Native Code Development
+     * Windows Headers and Libraries
+     * Tools
+     * Visual C++ Compilers
+3. Copy `C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\vcvars64.bat` to `C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\amd64\vcvarsamd64.bat`.
 
 To be continued....
 
