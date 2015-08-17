@@ -18,7 +18,7 @@ The [official Python 2](https://www.python.org/downloads/) was built with Micros
 * https://www.microsoft.com/en-us/download/confirmation.aspx?id=10986 (recommended)
 * http://go.microsoft.com/?linkid=7729279
 
-If you want to build 32-bit, skip down to the [Running the build](#Running-the-build) step.
+If you want to build 32-bit, skip down to the [Running the build](#running-the-build) step.
 
 ***
 
@@ -37,7 +37,7 @@ The [official Python 3](https://www.python.org/downloads/) was built with Micros
 * http://download.microsoft.com/download/1/E/5/1E5F1C0A-0D5B-426A-A603-1798B951DDAE/VS2010Express1.iso (iso)
 * http://getintopc.com/softwares/development/visual-studio-express-2010-edition-free-download/ (iso)
 
-If you want to build 32-bit, skip down to the [Running the build](#Running-the-build) step.
+If you want to build 32-bit, skip down to the [Running the build](#running-the-build) step.
 
 ***
 
