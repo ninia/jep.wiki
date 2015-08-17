@@ -62,7 +62,7 @@ If you want to install the numpy wheel, use `pip install --no-index --find-links
 * jep.pyd will be renamed jep.dll and installed to Python's Lib/site-packages/jep
 * jep.bat will be installed to Python's Scripts dir
 
-Now you should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.  The jdbc tests seem to fail on Windows a lot of the time.
+Now you should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.  Please note that the jdbc tests seem to fail on Windows a lot of the time.
 
 
 ## Further Help
