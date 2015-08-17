@@ -14,7 +14,7 @@ Any deviation from this (i.e. MinGW or a different version of MSVC) is at your o
 The steps are different depending on if you want to build Jep for Python 2 or Python 3.
 
 ## Python 2 Jep Build Setup
-The [official Python](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2008, so you should build Jep with that.  It is freely available and also known as MSVC 9.0.  You will need to download and install it.  Finding a download link can be difficult, here are some that are working:
+The [official Python 2](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2008, so you should build Jep with that.  It is freely available and also known as MSVC 9.0.  You will need to download and install it.  Finding a download link can be difficult, here are some that are working:
 * https://www.microsoft.com/en-us/download/confirmation.aspx?id=10986 (recommended)
 * http://go.microsoft.com/?linkid=7729279
 
@@ -32,7 +32,7 @@ If you want to build 64-bit, continue on with these steps:
 3. Copy `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvars64.bat` to `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\amd64\vcvarsamd64.bat`.
 
 ## Python 3 Jep Build Setup
-The [official Python](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2010, so you should build Jep with that.  It is freely available and also known as MSVC 10.0.  You will need to download and install it.  Finding a download link can be difficult, here are some that are working:
+The [official Python 3](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2010, so you should build Jep with that.  It is freely available and also known as MSVC 10.0.  You will need to download and install it.  Finding a download link can be difficult, here are some that are working:
 * http://microsoft-visual-cpp-express.soft32.com/ (recommended)
 * http://download.microsoft.com/download/1/E/5/1E5F1C0A-0D5B-426A-A603-1798B951DDAE/VS2010Express1.iso (iso)
 * http://getintopc.com/softwares/development/visual-studio-express-2010-edition-free-download/ (iso)
@@ -72,8 +72,7 @@ Should you diverge from this path, or get stuck, someone else may have run into 
 * http://stackoverflow.com/questions/23691564/running-cython-in-windows-x64-fatal-error-c1083-cannot-open-include-file-ba
 
 
-### Other Problems
+### Other Insights
 The `setup.py build` command should produce a jep.pyd file and the `setup.py install` command will rename it to jep.dll.  [pyd files are very similar to DLLs](https://docs.python.org/2/faq/windows.html#is-a-pyd-file-the-same-as-a-dll).  If Python were to load the library, we'd probably want a pyd file, but since the library will be loaded from Java, we need a DLL.  The DLL will retain a manifest in the file so the operating system can load it correctly.  If by chance you somehow end up with both jep.pyd and jep.dll, you must remove the jep.pyd file as it will get loaded first and will not work correctly.
-
 
 **Alternative (_deprecated_) build for Jep versions older than 3.3**: Open Jep as a project in Microsoft Visual Studio and build within Visual Studio.  The [windows](https://github.com/mrj0/jep/tree/master/windows) directory exists to support this alternative.  If using a version of Jep prior to 3.3, this is the recommended way to build on Windows.
