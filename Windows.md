@@ -49,7 +49,7 @@ If you want to build 64-bit, continue on with these steps:
      * Windows Headers and Libraries
      * Tools
      * Visual C++ Compilers
-3. You can't build Jep with an ordinary command prompt.  Instead go to `Start -> All Programs -> Microsoft Windows SDK 7.1 -> Windows SDK 7.1 Command Prompt`.
+3. You can't build Jep 64-bit with an ordinary command prompt.  Instead go to `Start -> All Programs -> Microsoft Windows SDK 7.1 -> Windows SDK 7.1 Command Prompt`.
 
 ## Running the build
 Presuming you completed the steps above for your version of Python, you should be ready to build Jep.  You might want to make a **virtualenv** to keep things isolated, and if you wanted **numpy** support you should install it now if it's not already installed.  An easy way to get a numpy install working on Windows is to download a wheel from this page: http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy
@@ -62,11 +62,11 @@ If you want to install the numpy wheel, use `pip install --no-index --find-links
 * jep.pyd will be renamed jep.dll and installed to Python's Lib/site-packages/jep
 * jep.bat will be installed to Python's Scripts dir
 
-Now you should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.
+Now you should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.  The jdbc tests seem to fail on Windows a lot of the time.
 
 
 ## Further Help
-Should you diverge from this path, or get stuck, someone else may have run into the same problems as you.  The following stack overflow pages are quite useful for trying to build CPython extensions on Windows:
+Should you diverge from this path, or get stuck, someone else may have run into the same problems as you.  The following Stack Overflow pages are quite useful for trying to build CPython extensions on Windows:
 * http://stackoverflow.com/questions/2817869/error-unable-to-find-vcvarsall-bat
 * http://stackoverflow.com/questions/13596407/errors-while-building-installing-c-module-for-python-2-7
 * http://stackoverflow.com/questions/23691564/running-cython-in-windows-x64-fatal-error-c1083-cannot-open-include-file-ba
