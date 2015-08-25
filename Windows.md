@@ -1,8 +1,5 @@
 **New in 3.3**: Jep can be built on Windows with `python setup.py build`.
 
-**Known Issues**
-* [Windows build doesn't work with Microsoft Visual C++ Compiler for Python](https://github.com/mrj0/jep/issues/13) (may be fixed)
-
 # Build Setup
 Special thanks goes to David Lovely, Günther Weidenholzer, and Nikolas Falco for getting variations of the Windows build working and sharing their notes and experience.
 
