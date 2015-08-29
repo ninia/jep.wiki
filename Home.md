@@ -1,6 +1,6 @@
 * [[Getting Started|Getting Started]]
 * [[Common Problems|Common Problems]]
-* [[The Jep Script|The Jep Script]]
+* [[Interactive Console|Interactive Console]]
 * [[How Jep Works|How Jep Works]]
 * [[Exception Handling|Exception Handling]]
 * [[Numpy Usage|Numpy Usage]]
