@@ -1,16 +1,20 @@
-**New in 3.3**: Jep can be built on Windows with `python setup.py build`.
+* **New in 3.3**: Jep can be built on Windows with `python setup.py build`.
+* **New in 3.4**: Jep is easier to build on Windows, requiring less configuration steps.
 
 # Build Setup
 Special thanks goes to David Lovely, Günther Weidenholzer, and Nikolas Falco for getting variations of the Windows build working and sharing their notes and experience.
 
-CPython extensions generally need to be built with the same compiler that built Python. That's usually MSVC, and MSVC needs to be installed prior to building Jep, but sadly it's not that simple.  You must build with very specific versions of MSVC for this to work correctly.  And you must install extra packs if you want 64-bit.
+CPython extensions generally need to be built with the same compiler that built Python. That's usually MSVC, and MSVC needs to be installed prior to building Jep, but sadly it's not that simple.  You must build with very specific versions of MSVC for this to work correctly.  And you need to install extra packs if you want 64-bit.
 
 Any deviation from this (i.e. MinGW or a different version of MSVC) is at your own risk.  If you manage to successfully build with variations **and** have a working and stable Jep, we'd love to hear about it.  The following steps presume you allow MSVC to install to its default directories.  If you install MSVC elsewhere, you may have to slightly alter steps that mention specific paths.
 
-The steps are different depending on if you want to build Jep for Python 2 or Python 3.
+The steps to build are rather specific based on the compiler.  We recommend you don't have all these compilers installed simultaneously, if you need something like that, virtual machines are the way to go.
 
-## Python 2 Jep Build Setup
-The [official Python 2](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2008, so you should build Jep with that.  It is freely available and also known as MSVC 9.0.  You will need to download and install it.  Finding a download link can be difficult, here are some that are working:
+## Python 2.7 MSVC++ Build Setup
+This is now the easiest way to build Jep for Windows, but it only supports Python 2.7.  Microsoft released a compiler specifically for building Python and CPython extensions with Python 2.7.  The compiler is freely available and known as the [Microsoft Visual C++ Compiler for Python 2.7](http://www.microsoft.com/en-us/download/details.aspx?id=44266).  After downloading and installing it, skip down to the [Running the build](#running-the-build) step.
+
+## Python 2.6 or 2.7 MSVC Build Setup
+The [official Python 2](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2008, so that's the official way to build Jep for Python 2.  The compiler is freely available and also known as MSVC 9.0.  You will need to download and install it.  Finding a download link can be difficult, here is one that is working:
 * http://go.microsoft.com/?linkid=7729279
 
 If you want to build 32-bit, skip down to the [Running the build](#running-the-build) step.
@@ -25,12 +29,11 @@ If you want to build 64-bit, continue on with these steps:
    * Visual C++ Compilers
    * Win32 Development Tools (under Windows Development Tools)
 3. Copy `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvars64.bat` to `C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\amd64\vcvarsamd64.bat`.
+4. Proceed to the [Running the build](#running-the-build) step.
 
-## Python 3 Jep Build Setup
-The [official Python 3](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2010, so you should build Jep with that.  It is freely available and also known as MSVC 10.0.  You will need to download and install it.  Finding a download link can be difficult, here are some that are working:
-* http://microsoft-visual-cpp-express.soft32.com/ (recommended)
-* http://download.microsoft.com/download/1/E/5/1E5F1C0A-0D5B-426A-A603-1798B951DDAE/VS2010Express1.iso (iso)
-* http://getintopc.com/softwares/development/visual-studio-express-2010-edition-free-download/ (iso)
+## Python 3 MSVC Build Setup
+The [official Python 3](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2010, so you should build Jep with that.  It is freely available and also known as MSVC 10.0.  You will need to download and install it.  Finding a download link can be difficult, here is one that is working:
+* http://microsoft-visual-cpp-express.soft32.com/
 
 If you want to build 32-bit, skip down to the [Running the build](#running-the-build) step.
 
@@ -45,11 +48,12 @@ If you want to build 64-bit, continue on with these steps:
      * Tools
      * Visual C++ Compilers
 3. You can't build Jep 64-bit with an ordinary command prompt.  Instead go to `Start -> All Programs -> Microsoft Windows SDK 7.1 -> Windows SDK 7.1 Command Prompt`.
+4. Proceed to the [Running the build](#running-the-build) step.
 
 ## Running the build
 Presuming you completed the steps above for your version of Python, you should be ready to build Jep.  You might want to make a **virtualenv** to keep things isolated, and if you wanted **numpy** support you should install it now if it's not already installed.  An easy way to get a numpy install working on Windows is to download a wheel from this page: http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy
 
-If you want to install the numpy wheel, use `pip install --no-index --find-links=/path/to/wheel/dir`.  If you're using virtualenv, make sure you run that command after you've activated the virtualenv so numpy installs to the virtualenv.
+If you want to install the numpy wheel, use `pip install path/to/wheelfile.whl`.  If you're using virtualenv, make sure you run the pip command after you've activated the virtualenv so numpy installs to the virtualenv.
 
 **To run the build**, from the jep dir use `python setup.py build`.  If all goes well you will end up with a build dir with some jars, a jep.pyd, and a jep.bat file.  Running `python setup.py install` will place the files in their appropriate locations:
 * jep python files will be installed to Python's Lib/site-packages/jep
@@ -57,7 +61,7 @@ If you want to install the numpy wheel, use `pip install --no-index --find-links
 * jep.pyd will be renamed jep.dll and installed to Python's Lib/site-packages/jep
 * jep.bat will be installed to Python's Scripts dir
 
-Now you should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.  Please note that the jdbc tests seem to fail on Windows a lot of the time.
+Now you should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.
 
 
 ## Further Help
