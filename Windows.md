@@ -11,7 +11,6 @@ The steps are different depending on if you want to build Jep for Python 2 or Py
 
 ## Python 2 Jep Build Setup
 The [official Python 2](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2008, so you should build Jep with that.  It is freely available and also known as MSVC 9.0.  You will need to download and install it.  Finding a download link can be difficult, here are some that are working:
-* https://www.microsoft.com/en-us/download/confirmation.aspx?id=10986 (recommended)
 * http://go.microsoft.com/?linkid=7729279
 
 If you want to build 32-bit, skip down to the [Running the build](#running-the-build) step.
