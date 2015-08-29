@@ -39,7 +39,7 @@ If you want to build 32-bit, skip down to the [Running the build](#running-the-b
 
 If you want to build 64-bit, continue on with these steps:
 
-1. You need to download and install the [Microsoft Windows SDK for Windows 7 and .NET Framework 4](http://www.microsoft.com/en-us/download/details.aspx?id=3138).  It is very important that you use this download with .NET Framework 4, the installer with .NET Framework 3.5 will not work as it assumes Visual Studio 2008.
+1. You need to download and install the [Microsoft Windows SDK for Windows 7 and .NET Framework 4](http://www.microsoft.com/en-us/download/details.aspx?id=8279).  It is very important that you use this download with .NET Framework 4, the installer with .NET Framework 3.5 will not work as it assumes Visual Studio 2008.
 2. When you run the installer, it will prompt you about what to install.  You need to install the following:
    * Windows Native Code Development
      * Windows Headers and Libraries
