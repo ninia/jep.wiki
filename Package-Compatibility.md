@@ -6,7 +6,10 @@ Below are a list of packages that have been tested with Jep, rated on a 5 star s
 ***
 ### ★★★★★
 (works great with Jep, no known issues)
-* Any pure python packages, i.e. only python files, no usage of other languages such as C or compiled libraries
+* Any pure python packages, i.e. only python files (no C, cython, etc)
+  * dateutil
+  * pupynere
+  * pytz
 * shapely
 
 
@@ -39,3 +42,9 @@ Below are a list of packages that have been tested with Jep, rated on a 5 star s
 ### ★
 (does not work safely with Jep at all)
 * pytables
+
+
+***
+### TBD (to be determined, needs tested)
+* ipython
+* pillow
