@@ -1,12 +1,3 @@
-##### What JDKs does Jep support?
-  * Jep works with both Oracle and OpenJDK JDKs, versions 1.6 and up.
-
-##### What implementations of Python does Jep support?
-  * Jep only works with CPython.
-
-##### What Java environments/frameworks does Jep support?
-  * Jep should work in any Java application.  It has been run within Tomcat, Jetty, OSGi containers, and Eclipse.  If you are running it within other frameworks, please let us know or add it to the list.
-
 ##### What operating systems does Jep support?
   * Jep supports Linux, OS X, and Windows 7 and up.  Other variants of *nix may also work.
 
@@ -25,15 +16,15 @@ try(Jep jep = new Jep(false)) {
     jep.eval("import somePyModule");
     // any of the following work, these are just pseudo-examples
 
-    // using evals
+    // using eval(String) to invoke methods
     jep.setValue("arg", obj);
     jep.eval("x = somePyModule.foo1(arg)");
     Object result1 = jep.getValue("x");
 
-    // getValue(String) is almost the same as eval(String)
+    // using getValue(String) to invoke methods
     Object result2 = jep.getValue("somePyModule.foo2()");
 
-    // using invoke
+    // using invoke to invoke methods
     Object result3 = jep.invoke("somePyModule.foo3", obj);
 
    // using runScript
