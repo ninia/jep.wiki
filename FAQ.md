@@ -1,6 +1,3 @@
-##### What operating systems does Jep support?
-  * Jep supports Linux, OS X, and Windows 7 and up.  Other variants of *nix may also work.
-
 ##### Does Jep work on Android?
   * We haven't tried it yet.  In theory it should possible, but there may be some challenges to overcome.  If you try this, we'd love to hear about it and will gladly accept contributions to make Jep work well on more platforms.
 
