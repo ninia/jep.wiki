@@ -11,4 +11,5 @@
     * [[OS X|OS X]]
     * [[Windows|Windows]]
 * [[Package Compatibility|Package Compatibility]]
+* [[Workarounds for Package Issues|Workarounds for Package Issues]]
 * [[Related Projects|Related Projects]]
