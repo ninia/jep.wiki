@@ -2,6 +2,7 @@ While Jep runs Python code using the standard CPython interpreter, not all Pytho
 
 Below are a list of packages that have been tested with Jep, rated on a 5 star scale of how well they work with Jep.  **Note that packages may move to different ratings as more testing/usage occurs and when new versions are released.**  (Please add to the list if you are fairly confident that your assessment applies across multiple platforms).
 
+If you are using a package that is a CPython extension, i.e. it has C or Cython code, and encounter some odd behavior or errors, please see the [[Workarounds for CPython Extensions|Workarounds for CPython Extensions]] page for some ideas about how you may be able to avoid those errors.
 
 ***
 ### ★★★★★
@@ -16,19 +17,19 @@ Below are a list of packages that have been tested with Jep, rated on a 5 star s
 ***
 ### ★★★★
 (works well with Jep, a few minor issues have been identified)
+* cvxpy
 * numpy
 
 
 ***
 ### ★★★
-(works somewhat with Jep, but there are some issues)
-* None identified yet
+(works somewhat with Jep, but there are some issues and workarounds may need to be employed)
+* scipy
 
 
 ***
 ### ☆☆☆
 (seems to work with Jep but it needs more testing to accurately assess)
-* scipy
 * matplotlib
 
 
