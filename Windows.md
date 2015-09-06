@@ -55,11 +55,13 @@ Presuming you completed the steps above for your version of Python, you should b
 
 If you want to install the numpy wheel, use `pip install path/to/wheelfile.whl`.  If you're using virtualenv, make sure you run the pip command after you've activated the virtualenv so numpy installs to the virtualenv.
 
-**To run the build**, from the jep dir use `python setup.py build`.  If all goes well you will end up with a build dir with some jars, a jep.pyd, and a jep.bat file.  Running `python setup.py install` will place the files in their appropriate locations:
-* jep python files will be installed to Python's Lib/site-packages/jep
-* jep jar will be installed to Python's Lib/site-packages/jep
-* jep.pyd will be renamed jep.dll and installed to Python's Lib/site-packages/jep
-* jep.bat will be installed to Python's Scripts dir
+**To run the build**, from the jep dir use `python setup.py build`.  If all goes well you will end up with a build dir with some jars, jep.dll, jep.bat, and a few other files.  Running `python setup.py install` will place the files in their appropriate locations:
+* Python's Lib/site-packages/jep directory
+  * jep *.py files
+  * jep jar file
+  * jep.dll
+* Python's Scripts directory
+  * jep.bat
 
 Now you should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.
 
@@ -72,6 +74,6 @@ Should you diverge from this path, or get stuck, someone else may have run into 
 
 
 ### Other Insights
-The `setup.py build` command should produce a jep.pyd file and the `setup.py install` command will rename it to jep.dll.  [pyd files are very similar to DLLs](https://docs.python.org/2/faq/windows.html#is-a-pyd-file-the-same-as-a-dll).  If Python were to load the library, we'd probably want a pyd file, but since the library will be loaded from Java, we need a DLL.  The DLL will retain a manifest in the file so the operating system can load it correctly.  If by chance you somehow end up with both jep.pyd and jep.dll, you must remove the jep.pyd file as it will get loaded first and will not work correctly.
+The `setup.py build` command should produce a jep.pyd file and a jep.dll file. [pyd files are very similar to DLLs](https://docs.python.org/2/faq/windows.html#is-a-pyd-file-the-same-as-a-dll).  If Python were to load the library, we'd probably want a pyd file, but since the library will be loaded from Java, we need a DLL.  The DLL will retain a manifest in the file so the operating system can load it correctly.    The `setup.py install` command should only install the jep.dll file.  If by chance you somehow end up with both jep.pyd and jep.dll installed, you must remove the jep.pyd file as it will get loaded first and will not work correctly.
 
 **Alternative (_deprecated_) build for Jep versions older than 3.3**: Open Jep as a project in Microsoft Visual Studio and build within Visual Studio.  The [windows](https://github.com/mrj0/jep/tree/master/windows) directory exists to support this alternative.  If using a version of Jep prior to 3.3, this is the recommended way to build on Windows.
