@@ -28,3 +28,18 @@ try(Jep jep = new Jep(false)) {
    jep.runScript("path/To/Script");
 }
 ```
+
+##### Why does `eval(String)` return a boolean instead of an Object of the result?
+ * `eval(String)` was originally written to support interactive mode or non-interactive mode (multiple statements or a single statement, see javadoc), so the boolean return value is whether or not the statement was actually executed.  There is also an overhead of always returning the result, especially if code is making multiple calls to eval(String) and doesn't need the results.  To change the method signature now would potentially break compatibility with a number of applications.
+ * `getValue(String)` is almost identical in the C code to `eval(String)` and will return the result of the evaluation, and can be used instead of eval where desired.  For example:
+```java
+    // evaluates and discards the result
+    jep.eval("2 + 4");
+
+    // evaluates and places the results in x
+    jep.eval("x = 2 + 4");
+    Integer x = (Integer) jep.getValue("x");
+
+    // evaluates and returns the results
+    Integer y = (Integer) jep.getValue("2 + 4");
+```
