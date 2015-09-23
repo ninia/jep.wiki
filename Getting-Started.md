@@ -36,3 +36,5 @@ try(Jep jep = new Jep(false)) {
     System.out.println("x = " + x);
 }
 ```
+
+For more examples, check out the [[FAQ|FAQ]] and other pages in the wiki.
