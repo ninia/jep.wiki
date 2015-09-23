@@ -6,6 +6,7 @@
 * [[Exception Handling|Exception Handling]]
 * [[Numpy Usage|Numpy Usage]]
 * [[Performance Considerations|Performance Considerations]]
+* [[Jep and the GIL|Jep and the GIL]]
 * Operating System Specifics
     * [[Linux|Linux]] (and other *nix)
     * [[OS X|OS X]]
