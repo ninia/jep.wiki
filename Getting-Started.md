@@ -23,18 +23,64 @@ There are multiple ways to install Jep, in order of least involved to most invol
   * The jep python files (hook.py, version.py, etc) are accessible by Python (typically by placing them in the site-packages/jep directory).
 
 ### Example Code
-Using Jep in your application is designed to be easy to intermix Java and Python objects.
+Using Jep in your application is designed to be easy to intermix Java and Python objects in the Python interpreter.
 
+**Hello World**
 ```java
 try(Jep jep = new Jep(false)) {
     jep.eval("from java.lang import System");
     jep.eval("s = 'Hello World'");
     jep.eval("System.out.println(s)";
-    jep.eval("print(s[1:7])");
-    jep.eval("x = 4 + 5");
-    int x = (Integer) jep.getValue("x");
-    System.out.println("x = " + x);
+    jep.eval("print(s)");
+    jep.eval("print(s[1:-1])");
 }
 ```
 
-For more examples, check out the [[FAQ|FAQ]] and other pages in the wiki.
+**Calling Python methods from Java and getting results**
+```java
+try(Jep jep = new Jep(false)) {
+    jep.eval("import somePyModule");
+    // any of the following work, these are just pseudo-examples
+
+    // using eval(String) to invoke methods
+    jep.setValue("arg", obj);
+    jep.eval("x = somePyModule.foo1(arg)");
+    Object result1 = jep.getValue("x");
+
+    // using getValue(String) to invoke methods
+    Object result2 = jep.getValue("somePyModule.foo2()");
+
+    // using invoke to invoke methods
+    Object result3 = jep.invoke("somePyModule.foo3", obj);
+
+   // using runScript
+   jep.runScript("path/To/Script");
+}
+```
+
+**Calling Java constructors from Python**
+```python
+# importing the java.lang.Class objects
+from java.lang import Integer
+from java.util import ArrayList as AL
+
+# instantiation
+x = Integer(5)
+y = Integer(51)
+a = AL()
+```
+
+**Calling Java methods from Python**
+```python
+from java.util import ArrayList, HashMap
+
+a = ArrayList()
+a.add("abc")
+a += "def"
+print(a)
+
+m = HashMap()
+m.put("listkey", a)
+m["otherkey"] = "xyz"
+print(m)
+```
