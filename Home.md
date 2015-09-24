@@ -1,6 +1,5 @@
 * [[Frequently Asked Questions|FAQ]]
 * [[Getting Started|Getting Started]]
-* [[Common Problems|Common Problems]]
 * [[Interactive Console|Interactive Console]]
 * [[How Jep Works|How Jep Works]]
 * [[Exception Handling|Exception Handling]]
