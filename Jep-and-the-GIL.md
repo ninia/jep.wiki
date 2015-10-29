@@ -7,6 +7,8 @@ The GIL must be acquired when interpreting Python code and manipulating Python o
 ### How does Jep use the GIL?
 Jep must acquire the GIL to run code in the CPython interpreter.  When Jep crosses natively into C and uses the CPython API, it acquires the GIL.  However, like numpy, Jep strategically releases the GIL when appropriate.  Specifically, every time a Java method (including constructors) is invoked from the embedded interpreter, Jep will release the GIL, because Jep has no idea how long that Java method may take to execute, and Jep is not manipulating CPython objects during the Java code execution.  After the method call returns, Jep must reacquire the GIL to resume interpreting Python.
 
+The GIL is truly global in that it is a singleton across the entire process.  Therefore multiple Jep instances/sub-interpreters may compete for the GIL and block until they acquire it, reducing throughput of computations.
+
 ### How does the GIL affect Jep performance?
 It depends on the specific scenario.
 
@@ -23,6 +25,6 @@ There's a lot of ways to approach this problem depending on the scenario.
 
 * Try porting some of the code to [Cython](http://cython.org/).  Cython can speed up Python code noticeably, and you can even write Cython code that releases and reacquires the GIL appropriately.  Since Cython compiles to C code compatible with CPython, it should work with Jep.  _**Disclaimer**: Not aware of anyone trying this yet._
 
-* Use Python's `multiprocessing` module.  For better or for worse, Python took the route of preferring multiprocessing over multithreading.  There is a powerful multiprocessing module you can use to spawn separate processes.  These spawned processes will appear as children of the original Java process, but they will actually be pure Python.  Therefore this complicates things and requires pure Python code to be run in the separate process and sending objects (usually pickled/cpickled) back to the Jep interpreter running inside Java.
+* Use Python's `multiprocessing` module.  For better or for worse, Python took the route of preferring multiprocessing over multithreading.  There is a powerful multiprocessing module you can use to spawn separate processes.  These spawned processes will appear as children of the original Java process, but they will actually be pure Python.  Spawning Python subprocesses complicates things and requires pure Python code to be run in the separate process and sending objects (usually pickled/cpickled) back to the Jep interpreter running inside Java.
 
 * Port some Python code to C.  Python has plenty of convenient hooks for calling into C, and in the C code you can release and reacquire the GIL as necessary.  That said, if you're resorting to writing C, maybe you should just call the C code through JNI and skip Jep and Python.
