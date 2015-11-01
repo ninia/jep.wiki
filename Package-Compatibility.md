@@ -18,13 +18,16 @@ If you are using a package that is a CPython extension, i.e. it has C or Cython 
 ### ★★★★
 (works well with Jep, a few minor issues have been identified)
 * cvxpy
-* numpy
 
 
 ***
 ### ★★★
 (works somewhat with Jep, but there are some issues and workarounds may need to be employed)
+* numpy
+ * don't close the Jep sub-interpreter or numpy may get messed up
+ * don't ignore the thread warnings or you can deadlock
 * scipy
+ * same pitfalls as numpy
 
 
 ***
