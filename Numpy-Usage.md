@@ -53,6 +53,7 @@ Jep does not support direct memory sharing between numpy and Java, therefore cha
 Numpy currently does not support running in an embedded interpreter, though it mostly works.  The following issues have been identified when using Jep.  To see the issues in action, run the Java classes in the jep.test.numpy package.
 
 All of these issues can be worked around with some minor code changes when you use Jep.
+* [Closing a Jep instance/sub-interpreter breaks some numpy methods](https://github.com/mrj0/jep/issues/28)
 * [Printing arrays sometimes fails](https://github.com/numpy/numpy/issues/3961)
 * [Floating point errors can deadlock](https://github.com/numpy/numpy/issues/5856)
 * [Tiny memory leak](https://github.com/numpy/numpy/issues/5857)
