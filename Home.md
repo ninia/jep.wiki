@@ -12,4 +12,3 @@
     * [[Windows|Windows]]
 * [[Package Compatibility|Package Compatibility]]
 * [[Workarounds for CPython Extensions|Workarounds for CPython Extensions]]
-* [[Related Projects|Related Projects]]
