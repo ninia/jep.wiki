@@ -14,6 +14,7 @@ Regardless of operating system, Jep requires compatible versions of the JDK and 
 * JDK
   * openjdk-6-jdk
   * openjdk-7-jdk
+  * openjdk-8-jdk
   * [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 * Python
   * python-dev
