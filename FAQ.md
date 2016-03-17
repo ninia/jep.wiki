@@ -6,7 +6,7 @@
     * **Java**
       * Do you need to use CPython modules (e.g. numpy)?
          * **Yes**: then Jep is a good fit for you.
-         * **No**, consider Jep or [Jython](http://www.jython.org/).
+         * **No**: consider Jep or [Jython](http://www.jython.org/).
     * **Python**
       * Sinces Jep embeds CPython, it can run Python code just like other Python interpreters.  But it cannot be launched from a Python process (we may add this in the future).  If you want access to Java from a Python process, consider the following projects:
         * [JPype](http://jpype.sourceforge.net/)
@@ -21,7 +21,7 @@
   * Jep has been run with Swing and SWT.  We haven't tried JavaFX yet, but it should work.
 
 ##### How do I fix Unsatisfied Link Error: no jep in java.library.path?
-* This error informs you that the Java process cannot find Jep's built C library.  The name of the library is somewhat platform dependent, it is usually **libjep.so** on Linux, **libjep.jnilib** on OS X, and **jep.dll** on Windows.  There are a few different ways to fix the problem:
+* This error informs you that the Java process cannot find Jep's built C library.  The name of the library is somewhat platform dependent, it is usually **libjep.so** on Linux, **libjep.jnilib** on OS X, and **jep.pyd** on Windows.  There are a few different ways to fix the problem:
 
   1. Place the shared library where Python has its other shared libraries.  This is usually python/lib with *nix systems and python/dlls with Windows systems.
   1. Set an environment variable that tells Java the directory of the Jep shared library.
