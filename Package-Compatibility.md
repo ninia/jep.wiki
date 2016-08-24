@@ -24,8 +24,11 @@ If you are using a package that is a CPython extension, i.e. it has C or Cython 
 ### ★★★
 (works somewhat with Jep, but there are some issues and workarounds may need to be employed)
 * numpy
- * don't close the Jep sub-interpreter or numpy may get messed up
- * don't ignore the thread warnings or you can deadlock
+ * Don't ignore the thread warnings or you can deadlock
+ * Starting in Jep 3.6 it is recommended to add numpy to the shared modules in the JepConfig for any Jep instance where numpy is used.
+ * When numpy is not a shared module, or for versions of Jep before 3.6 numpy must be used with care:
+    * In Python 2 any instance of Jep that imports numpy should not be closed
+    * In Python 3 numpy can only be used from one Jep instance
 * scipy
  * same pitfalls as numpy
 
