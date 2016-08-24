@@ -6,7 +6,7 @@ Jep supports automatic conversion of Java primitive arrays to numpy.ndarrays.  F
 Sending a Java primitive array into Python as a `numpy.ndarray` is easy using the class `jep.NDArray`.  For example:
 
 ```java
-try(Jep jep = new Jep(false)) {
+try(Jep jep = new Jep(new JepConfig().addSharedModule("numpy")) {
    float[] f = new float[] { 1.0f, 2.1f, 3.3f, 4.5f, 5.6f, 6.7f };
    NDArray<float[]> nd = new NDArray<>(f, 3, 2);
    jep.set("x", nd);
