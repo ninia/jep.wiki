@@ -1,5 +1,5 @@
 ##### What Python modules does Jep work with?
-  * Jep should work with any pure python modules.  Unfortunately, CPython extensions and Cython modules may not work correctly, it depends on how they were coded.  We have started a list of [[Package Compatibility|Package Compatibility]].  Please contribute to the list with your findings.
+  * Jep should work with any pure python modules.  Unfortunately, CPython extensions and Cython modules may not work correctly, it depends on how they were coded.  There are various tricks to try and overcome some of the complications of CPython extensions, please see the [[Workarounds-for-CPython-Extensions|Workarounds-for-CPython-Extensions]] page.
 
 ##### Is Jep a good fit for my project?
  * That's a complex question.  It depends on your project's requirements, but here's a simplification of the question.  Do you want to run a Java process or a Python process?
