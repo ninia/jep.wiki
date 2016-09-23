@@ -50,10 +50,10 @@ In this scenario the information about the ndarray dimensions will not be sent a
 Jep does not support direct memory sharing between numpy and Java, therefore changes in the array in one language are **not** reflected in the array in the other language.  Currently all numpy <-> Java operations are completed with a memcpy().  (_We are looking at adding direct memory support in a future release)._
 
 ###Numpy gotchas
-Numpy currently does not support running in an embedded interpreter, though it mostly works.  The following issues have been identified when using Jep.  To see the issues in action, run the Java classes in the jep.test.numpy package.
+Numpy currently does not support running in an embedded interpreter, though it mostly works.  Since Jep 3.6, you can use the shared modules capability of Jep to work around the known issues.
 
-All of these issues can be worked around with some minor code changes when you use Jep.
-* [Closing a Jep instance/sub-interpreter breaks some numpy methods](https://github.com/mrj0/jep/issues/28)
-* [Printing arrays sometimes fails](https://github.com/numpy/numpy/issues/3961)
-* [Floating point errors can deadlock](https://github.com/numpy/numpy/issues/5856)
-* [Tiny memory leak](https://github.com/numpy/numpy/issues/5857)
+Known issues:
+* ~~[Closing a Jep instance/sub-interpreter breaks some numpy methods](https://github.com/mrj0/jep/issues/28)~~.  This is the infamous _'NoneType' is not callable_ error.  You can work around this by using the shared modules capability, or by never disposing a Jep sub-interpreter that has imported numpy.
+* [Printing arrays sometimes fails](https://github.com/numpy/numpy/issues/3961).  Like the above issue, you can work around it by using shared modules or never disposing a Jep sub-interpreter that has imported numpy.
+* [Floating point errors can deadlock](https://github.com/numpy/numpy/issues/5856).  You should not be able to get this error if you do not have two active Jep sub-interpreters on the same thread at the same time.  Jep will explicitly warn you about unsafe threading in this scenario.
+* [Tiny memory leak](https://github.com/numpy/numpy/issues/5857).  The leak, if it still exists in current versions of numpy, is tiny.  It was first noticed on much older versions of numpy.  We are still trying to prove it and track it down.
