@@ -20,7 +20,7 @@ There are multiple ways to install Jep, in order of least involved to most invol
 1. If you would like to include jep as part of your application, you can place the files as necessary presuming the following conditions are met:
   * The jep.jar is accessible to the Java classloaders (typically through the Java classpath)
   * The shared library (jep.so or jep.dll) is accessible by the Java process (typically through -Djava.library.path or the environment variable LD_LIBRARY_PATH)
-  * The jep python files (hook.py, version.py, etc) are accessible by Python (typically by placing them in the site-packages/jep directory).
+  * The jep python files (console.py, java_import_hook.py, version.py, etc) are accessible by Python (typically by placing them in the site-packages/jep directory).
 
 ### Example Code
 Using Jep in your application is designed to be easy to intermix Java and Python objects in the Python interpreter.
