@@ -10,5 +10,4 @@
     * [[Linux|Linux]] (and other *nix)
     * [[OS X|OS X]]
     * [[Windows|Windows]]
-* [[Package Compatibility|Package Compatibility]]
 * [[Workarounds for CPython Extensions|Workarounds for CPython Extensions]]
