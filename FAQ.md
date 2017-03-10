@@ -1,24 +1,25 @@
 ##### What Python modules does Jep work with?
-  * Jep should work with any pure python modules.  Unfortunately, CPython extensions and Cython modules may not work correctly, it depends on how they were coded.  There are various tricks to try and overcome some of the complications of CPython extensions, please see the [[Workarounds-for-CPython-Extensions|Workarounds-for-CPython-Extensions]] page.
+  * Jep should work with any pure python modules.  Unfortunately, CPython extensions and Cython modules may not work correctly, it depends on how they were coded.  There are various techniques to try and overcome some of the complications of CPython extensions, please see the [[Workarounds for CPython Extensions|Workarounds-for-CPython-Extensions]] page.
 
 ##### Is Jep a good fit for my project?
  * That's a complex question.  It depends on your project's requirements, but here's a simplification of the question.  Do you want to run a Java process or a Python process?
     * **Java**
       * Do you need to use CPython modules (e.g. numpy)?
-         * **Yes**: then Jep is a good fit for you.
-         * **No**: consider Jep or [Jython](http://www.jython.org/).
+         * **Yes**: Jep is a good fit for you.  Alternatives are [jpy](https://github.com/bcdev/jpy) and [JyNI](http://jyni.org/).
+         * **No**: Consider Jep, [jpy](https://github.com/bcdev/jpy), or [Jython](http://www.jython.org/).
     * **Python**
-      * Sinces Jep embeds CPython, it can run Python code just like other Python interpreters.  But it cannot be launched from a Python process (we may add this in the future).  If you want access to Java from a Python process, consider the following projects:
+      * Sinces Jep embeds CPython, it can run Python code just like other Python interpreters.  But it cannot be launched from a Python process (_we may add this in the future_).  If you want access to Java from a Python process, consider the following projects:
         * [JPype](http://jpype.sourceforge.net/)
           * [JPype forked](https://github.com/originell/jpype)
         * [Pyjnius](https://pyjnius.readthedocs.org/en/latest/)
         * [Py4J](https://www.py4j.org/)
+        * [jpy](https://github.com/bcdev/jpy)
 
 ##### Does Jep work on Android?
   * We haven't tried it yet.  In theory it should possible, but there may be some challenges to overcome.  If you try this, we'd love to hear about it and will gladly accept contributions to make Jep work well on more platforms.
 
 ##### What Java UI frameworks does Jep support?
-  * Jep has been run with Swing and SWT.  We haven't tried JavaFX yet, but it should work.
+  * Jep has been run with Swing and SWT.  We haven't tried JavaFX yet.
 
 ##### How do I fix Unsatisfied Link Error: no jep in java.library.path?
 * This error informs you that the Java process cannot find Jep's built C library.  The name of the library is somewhat platform dependent, it is usually **libjep.so** on Linux, **libjep.jnilib** on OS X, and **jep.dll** on Windows.  There are a few different ways to fix the problem:
@@ -50,6 +51,6 @@
 ##### How do I fix Fatal Python Error when Jep starts up?
 * If you see fatal python errors when first using Jep, that often implies the `PATH` or `LD_LIBRARY_PATH` environment variables are incorrect or inconsistent.  This is often seen if multiple versions of python are installed and/or Jep was built with a different version of Python than it is running with.
 
-##### Does jep work with alternative python distributions such as Anaconda, PyPy, Stackless or Jython.
- * Jep is only officially supported and routinely tested using the cpython reference distribution. There are just too many different combinations of java, python, and OS variants to be able to support them all. For Windows and OS X the version available for download from www.python.org is used in development and testing. The default python on most *nix variants is almost always a compatible cpython build.
- * Other versions of python may work but they do not receive routine testing and they may require additional effort to ensure that the correct versions of all native libraries can be loaded. If you are having trouble you can try Google or the [Mailing List](https://groups.google.com/d/forum/jep-project) to see if there are other users with a similar setup. Please do not report errors related to the build or loading of libraries on the github issue tracker since it is unlikely that jep will change to support these variants unless you can provide a patch to do so.
+##### Does jep work with alternative python distributions such as Anaconda, PyPy, Stackless or Jython?
+ * Jep is only officially supported and routinely tested using the CPython reference distribution. There are just too many different combinations of Java, Python, and OS variants to be able to support them all. For Windows and OS X the version available for download from www.python.org is used in development and testing. The default Python on most *nix variants is almost always a compatible CPython build.
+ * Other versions of Python may work but they do not receive routine testing and they may require additional effort to ensure that the correct versions of all native libraries can be loaded. If you are having trouble you can try Google or the [Mailing List](https://groups.google.com/d/forum/jep-project) to see if there are other users with a similar setup. Please do not report errors related to the build or loading of libraries on the github issue tracker since it is unlikely that Jep will change to support these variants unless you can provide a patch to do so.
