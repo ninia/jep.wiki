@@ -51,6 +51,6 @@
 ##### How do I fix Fatal Python Error when Jep starts up?
 * If you see fatal python errors when first using Jep, that often implies the `PATH` or `LD_LIBRARY_PATH` environment variables are incorrect or inconsistent.  This is often seen if multiple versions of python are installed and/or Jep was built with a different version of Python than it is running with.
 
-##### Does jep work with alternative python distributions such as Anaconda, PyPy, Stackless or Jython?
+##### Does Jep work with alternative python distributions such as Anaconda, PyPy, Stackless, or Jython?
  * Jep is only officially supported and routinely tested using the CPython reference distribution. There are just too many different combinations of Java, Python, and OS variants to be able to support them all. For Windows and OS X the version available for download from www.python.org is used in development and testing. The default Python on most *nix variants is almost always a compatible CPython build.
  * Other versions of Python may work but they do not receive routine testing and they may require additional effort to ensure that the correct versions of all native libraries can be loaded. If you are having trouble you can try Google or the [Mailing List](https://groups.google.com/d/forum/jep-project) to see if there are other users with a similar setup. Please do not report errors related to the build or loading of libraries on the github issue tracker since it is unlikely that Jep will change to support these variants unless you can provide a patch to do so.
