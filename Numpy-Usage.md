@@ -1,6 +1,6 @@
 *Since Jep 3.3*
 
-###Java primitive arrays <-> numpy.ndarrays
+### Java primitive arrays <-> numpy.ndarrays
 Jep supports automatic conversion of Java primitive arrays to numpy.ndarrays.  For ease and speed of copying the arrays between the two languages, the Java arrays must be one dimensional.  This is to ensure a contiguous block of a known size of memory for the conversion.  Conceptually the Java array can be n-dimensional with the dimensions argument, but in memory it must be one dimensional.
 
 Sending a Java primitive array into Python as a `numpy.ndarray` is easy using the class `jep.NDArray`.  For example:
