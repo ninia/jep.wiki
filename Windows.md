@@ -71,7 +71,7 @@ Presuming you completed the steps above for your version of Python, you should b
 
 If you want to install the numpy wheel, use `pip install path/to/wheelfile.whl`.  If you're using virtualenv, make sure you run the pip command after you've activated the virtualenv so numpy installs to the virtualenv.
 
-**To run the build**, from the jep dir use `python setup.py build`.  If all goes well you will end up with a build dir with some jars, jep.dll, jep.bat, and a few other files.  Running `python setup.py install` will place the files in their appropriate locations:
+**To run the build**, from the jep dir use `python setup.py build`.  If all goes well you will end up with a build dir with some jars, jep.dll, jep.bat, and a few other files.  Running `python setup.py test` will let you run the unit tests.  Running `python setup.py install` will place the files in their appropriate locations:
 * Python's Lib/site-packages/jep directory
   * jep *.py files
   * jep jar file
@@ -79,7 +79,7 @@ If you want to install the numpy wheel, use `pip install path/to/wheelfile.whl`.
 * Python's Scripts directory
   * jep.bat
 
-Now you should be able to run `python setup.py test` if you'd like to test it, or simply run `jep` to use the interactive interpreter.
+If you'd like further testing, simply run the jep.bat file to use the interactive interpreter.
 
 
 ## Further Help
