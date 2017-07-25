@@ -10,6 +10,11 @@ Any deviation from this (i.e. MinGW or a different version of MSVC) is at your o
 
 The steps to build are rather specific based on the compiler.  We recommend you don't have all these compilers installed simultaneously, if you need something like that, virtual machines are the way to go.  [This Python page](https://wiki.python.org/moin/WindowsCompilers) may prove helpful in finding the right compiler.
 
+ * [Python 2.7 setup](#python-27-msvc-build-setup)
+ * [Python 3.3 and 3.4 setup](#python-33-and-34-msvc-build-setup)
+ * [Python 3.5 and 3.6 setup](#python-35-and-36-msvc-build-setup)
+
+
 ## Python 2.7 MSVC++ Build Setup
 This is the easiest way to build Jep with Python 2.7 for Windows.  Microsoft released a compiler specifically for building Python and CPython extensions with Python 2.7.  The compiler is freely available and known as the [Microsoft Visual C++ Compiler for Python 2.7](http://www.microsoft.com/en-us/download/details.aspx?id=44266).  Thankfully this compiler supports both 32-bit and 64-bit.  After downloading and installing the compiler, skip down to the [Running the build](#running-the-build) step.
 
