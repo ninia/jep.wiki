@@ -30,7 +30,7 @@ Using Jep in your application is designed to be easy to intermix Java and Python
 try(Jep jep = new Jep(false)) {
     jep.eval("from java.lang import System");
     jep.eval("s = 'Hello World'");
-    jep.eval("System.out.println(s)";
+    jep.eval("System.out.println(s)");
     jep.eval("print(s)");
     jep.eval("print(s[1:-1])");
 }
