@@ -5,8 +5,8 @@
  * That's a complex question.  It depends on your project's requirements, but here's a simplification of the question.  Do you want to run a Java process or a Python process?
     * **Java**
       * Do you need to use CPython modules (e.g. numpy)?
-         * **Yes**: Jep is a good fit for you.  Alternatives are [jpy](https://github.com/bcdev/jpy) and [JyNI](http://jyni.org/).
-         * **No**: Consider Jep, [jpy](https://github.com/bcdev/jpy), or [Jython](http://www.jython.org/).
+         * **Yes**: Jep is a good fit because we strive to work well with native CPython modules.  [jpy](https://github.com/bcdev/jpy) and [JyNI](http://jyni.org/) are alternatives with support for native modules.
+         * **No**: [Jython](http://www.jython.org/) is typically used but Jep will work well regardless of if you use native modules or not.
     * **Python**
       * Sinces Jep embeds CPython, it can run Python code just like other Python interpreters.  But it cannot be launched from a Python process (_we may add this in the future_).  If you want access to Java from a Python process, consider the following projects:
         * [JPype](http://jpype.sourceforge.net/)
