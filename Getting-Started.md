@@ -51,7 +51,8 @@ try(Jep jep = new Jep(false)) {
     Object result2 = jep.getValue("somePyModule.foo2()");
 
     // using invoke to invoke methods
-    Object result3 = jep.invoke("somePyModule.foo3", obj);
+    jep.eval("foo3 = somePyModule.foo3")
+    Object result3 = jep.invoke("foo3", obj);
 
    // using runScript
    jep.runScript("path/To/Script");
