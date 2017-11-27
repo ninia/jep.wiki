@@ -2,8 +2,8 @@
 
 ### Dependencies
 Jep requires that the following dependencies be installed before it can be built and run:
-* JDK >= 1.6
-* Python >= 2.6
+* JDK >= 1.7
+* Python >= 2.7
 
 ### Building Jep
 If you cloned or downloaded the Jep source, you will need to build Jep.  Simply run
