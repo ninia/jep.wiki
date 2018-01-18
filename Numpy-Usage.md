@@ -47,7 +47,21 @@ public void setFloatData(float[] dataFromPython) {
 In this scenario the information about the ndarray dimensions will not be sent along.
 
 ### Direct memory support
-Jep does not support direct memory sharing between numpy and Java, therefore changes in the array in one language are **not** reflected in the array in the other language.  Currently all numpy <-> Java operations are completed with a memcpy().  (_Direct memory is coming soon, it is available in the dev_3.7 branch)._
+When using an NDArray the memory is not shared between numpy and Java, therefore changes in the array in one language are **not** reflected in the array in the other language. Since Jep 3.7 it is possible to use a DirectNDArray which can be created from a Java NIO buffer object. The Java buffer and the Python ndarray will both use the same memory meaning any changes in one language are immediately visible in the other. For example,
+
+```java
+try (Jep jep = new Jep()){
+    FloatBuffer data = ByteBuffer.allocateDirect(6*4).asFloatBuffer();
+    DirectNDArray<FloatBuffer> nd = new DirectNDArray<>(data, 6);
+    jep.set("x", nd);
+    jep.eval("x[1] = 700");
+    // val will 700 since we set it in python
+    float val = data.get(1);
+    data.put(4, val + 100);
+    // prints 800 since we set in java
+    jep.eval("print(x[4])");
+}
+```
 
 ### Numpy gotchas
 Numpy currently does not support running in an embedded interpreter, though it mostly works.  Since Jep 3.6, you can use the shared modules capability of Jep to work around the known issues.
