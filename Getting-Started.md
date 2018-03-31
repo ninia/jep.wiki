@@ -43,7 +43,7 @@ try(Jep jep = new Jep(false)) {
     // any of the following work, these are just pseudo-examples
 
     // using eval(String) to invoke methods
-    jep.setValue("arg", obj);
+    jep.set("arg", obj);
     jep.eval("x = somePyModule.foo1(arg)");
     Object result1 = jep.getValue("x");
 
