@@ -20,6 +20,27 @@ A Java object that does not match one of the types listed above will automatical
 
 Currently Jep does not have as strong of support for manipulating Python objects with Java code.  Python strings, primitives, and numpy.ndarrays will be automatically converted to their Java equivalent when passed/returned to Java.  These Java objects will be equivalent copies, not references to the Python objects.  `Jep.getValue(String)` has added support for other standard Python types such as lists and tuples in Jep 3.3 and dictionaries in Jep 3.4.  Invoking a Java method from Python, such as `result = javaObj.foo(arg1, arg2, arg3)`, is not as tolerant of Python objects as `Jep.getValue(String)`.  Jep must attempt to match the method signature with the arguments and therefore cannot be as lenient with regards to the Python type of the argument.  (_We aim to improve this in a future release_).
 
+Here is a list of automatic conversions when using `Jep.getValue(String)` where Python object -> Java object:
+* None -> null
+* PyJClass (wrapped class) -> java.lang.Class
+* PyJObject (wrapped object) -> java.lang.Object
+* Python 2 Str -> java.lang.String
+* Python 3 Str -> java.lang.String
+* Python 3 Unicode -> java.lang.String
+* True -> java.lang.Boolean
+* False -> java.lang.Boolean
+* Python 2 Int -> java.lang.Integer
+* Python 2 Long -> java.lang.Long
+* Python 3 Int -> java.lang.Long
+* Float -> java.lang.Double
+* List -> java.util.ArrayList
+* Tuple -> Collections.unmodifiableList(ArrayList)
+* Dict -> java.util.HashMap
+* Callable -> if Functional Interface, then...
+* numpy.ndarray -> jep.NDArray
+* object -> java.lang.String (This is a last resort where `Jep.getValue(String)` returns `str(pyobject)`.  Do not depend on this behavior, it will change in the future).
+
+
 ### Memory usage
 Jep will use both Java heap memory and native (aka direct or system) memory.  All the Java objects will use heap memory as usual, while any Python objects will use native memory as usual.  The wrapper objects such as PyJObject will actually be using both heap memory for the Java object and native memory for the associated pointers and metadata of the PyJObject.
 
