@@ -27,7 +27,7 @@ Using Jep in your application is designed to be easy to intermix Java and Python
 
 **Hello World**
 ```java
-try(Jep jep = new Jep(false)) {
+try(Jep jep = new Jep()) {
     jep.eval("from java.lang import System");
     jep.eval("s = 'Hello World'");
     jep.eval("System.out.println(s)");
@@ -38,7 +38,7 @@ try(Jep jep = new Jep(false)) {
 
 **Calling Python methods from Java and getting results**
 ```java
-try(Jep jep = new Jep(false)) {
+try(Jep jep = new Jep()) {
     jep.eval("import somePyModule");
     // any of the following work, these are just pseudo-examples
 
