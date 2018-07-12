@@ -15,11 +15,10 @@ It depends on the specific scenario.
 * If you're running with a single Jep instance or a single-threaded application, the GIL will be unnoticeable.
 * If you're running a lot of Java Jep threads with long running Python code that is not invoking Java methods from Python and not using smart CPython extensions like numpy that release the GIL, you may suffer performance degradation.
 * If you're somewhere in the middle (like most), you will hopefully not notice the GIL affecting performance, but it is something to keep in mind if performance becomes an issue.
-* If you ignore the Jep warnings about thread safety on Jep instantation and close() and your Python code is using a CPython extension, the CPython extension may deadlock (depends on the extension's code).
 
 ### How can I work around GIL performance issues?
 There's a lot of ways to approach this problem depending on the scenario.
-* Verify CPython extensions release the GIL.  If you're using a CPython extension, verify in the extension's code that any C libraries or methods which are not using the CPython API are releasing the GIL.  (This is presuming the extension is safely written for multithreading).
+* Verify CPython extensions release the GIL.  If you're using a CPython extension, verify in the extension's code that any C libraries or methods which are not using the CPython API are releasing the GIL.  (This is presuming the extension is safely written for multithreading).  If the extension is not releasing the GIL and could be, consider contributing to open source by notifying the developers of the extension or submitting code to them.
 
 * Port some Python code to Java.  If some of the code does not need to be in Python, you can port it to Java, call the new Java method from Python, and get boosted performance.  This has two benefits.  The first is that the GIL will be released when the Java method is invoked from Python, the second is that Java's JIT compiler can easily outperform Python on operations such as `for` loops.
 
