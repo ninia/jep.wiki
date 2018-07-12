@@ -10,19 +10,18 @@ Jep 3.6 added the concept of shared modules.  Shared modules intentionally step 
 
 *Since Jep 3.8*
 
-Jep 3.8 added the concept of shared interpreters.  Shared interpreters share the sys module and therefore sys.modules while retaining their own globals dictionary.  This is an alternative way to workaround issues with CPython extentions.  All SharedInterpreter instances are shared with one another but remain separate from Jep instances.
+Jep 3.8 added the concept of shared interpreters.  Shared interpreters share all modules while retaining their own globals dictionary.  This is an alternative way to workaround issues with CPython extentions.  All SharedInterpreter instances are shared with one another but remain separate from Jep instances.
 
 ### Threading complications
-Due to the need to manage a consistent Python thread state, a thread that creates a Jep instance must be reused for all method calls to that Jep instance.  Jep will enforce this and throw exceptions mentioning invalid thread access.  (_In the future we hope to simplify or provide utilities for thread management_).
+Due to the need to manage a consistent Python thread state, a thread that creates a Jep instance must be reused for all method calls to that Jep instance.  Jep will enforce this and throw exceptions mentioning invalid thread access.
 
 ### Objects
-Jep will automatically convert Java primitives, Strings, and jep.NDArrays sent into the Python sub-interpreter into Python primitives, strings, and numpy.ndarrays respectively.  The Python versions of these objects will have no reference to their original Java counterparts, they are entirely new objects that exist solely in Python's system memory.
+Jep will automatically convert Java primitives, Strings, and jep.NDArrays sent into the Python interpreter into Python primitives, strings, and numpy.ndarrays respectively.  The Python versions of these objects will have no reference to their original Java counterparts, they are entirely new objects that exist solely in Python's system memory.
 
-A Java object that does not match one of the types listed above will automatically be wrapped as a PyJObject (or one of its related classes).  A PyJObject wraps the reference to the original Java object and presents the Python sub-interpreter with an interface for understanding the object as a Python object.  From the point-of-view of the Python sub-interpreter, a PyJObject is just another Python object with a select set of attributes (fields and methods) on it.
+A Java object that does not match one of the types listed above will automatically be wrapped as a PyJObject (or one of its related classes).  A PyJObject wraps the reference to the original Java object and presents the Python interpreter with an interface for understanding the object as a Python object.  From the point-of-view of the Python interpreter, a PyJObject is just another Python object with a select set of attributes (fields and methods) on it.
 
-Python strings, primitives, and numpy.ndarrays will be automatically converted to their Java equivalent when passed/returned to Java.  These Java objects will be equivalent copies, not references to the Python objects.  `Jep.getValue(String)` has added support for other standard Python types such as lists and tuples in Jep 3.3 and dictionaries in Jep 3.4.  Invoking a Java method from Python, such as `result = javaObj.foo(arg1, arg2, arg3)`, is not as tolerant of Python objects as `Jep.getValue(String)`.  Jep must attempt to match the method signature with the arguments and therefore cannot be as lenient with regards to the Python type of the argument.  (_We aim to improve this in a future release_).
+Python strings, primitives, and numpy.ndarrays will be automatically converted to their Java equivalent when passed/returned to Java.  These Java objects will be equivalent copies, not references to the Python objects.  `Jep.getValue(String)` has support for other some automatic conversions where Python object -> Java object:
 
-Here is a list of automatic conversions when using `Jep.getValue(String)` where Python object -> Java object:
 * None -> null
 * PyJClass (wrapped class) -> java.lang.Class
 * PyJObject (wrapped object) -> java.lang.Object
