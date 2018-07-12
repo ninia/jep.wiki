@@ -35,7 +35,7 @@ for g in globals():
 ```java
 Jep jep = null;
 try {
-    jep = new Jep(false);
+    jep = new Jep();
     // runScript, invoke, eval, and other fun things
     } finally {
         if (jep != null) {
@@ -45,7 +45,7 @@ try {
 ```
 With Java 7 it's even easier:
 ```java
-try(Jep jep = new Jep(false)) {
+try(Jep jep = new Jep()) {
    // runScript, invoke, eval, and other fun things
 }
 ```
