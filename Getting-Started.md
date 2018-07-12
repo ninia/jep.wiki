@@ -3,7 +3,7 @@
 ### Dependencies
 Jep requires that the following dependencies be installed before it can be built and run:
 * JDK >= 1.7
-* Python = 2.7, 3.3, 3.4, 3.5, or 3.6
+* Python = 2.7, 3.3, 3.4, 3.5, or 3.6, 3.7
 
 ### Building Jep
 If you cloned or downloaded the Jep source, you will need to build Jep.  Simply run
@@ -62,12 +62,12 @@ try(Jep jep = new Jep(false)) {
 **Calling Java constructors from Python**
 ```python
 # importing the java.lang.Class objects
-from java.lang import Integer
+from java.util import HashMap
 from java.util import ArrayList as AL
 
 # instantiation
-x = Integer(5)
-y = Integer(51)
+x = HashMap()
+y = HashMap(100)
 a = AL()
 ```
 
