@@ -20,7 +20,7 @@ Jep will automatically convert Java primitives, Strings, and jep.NDArrays sent i
 
 A Java object that does not match one of the types listed above will automatically be wrapped as a PyJObject (or one of its related classes).  A PyJObject wraps the reference to the original Java object and presents the Python interpreter with an interface for understanding the object as a Python object.  From the point-of-view of the Python interpreter, a PyJObject is just another Python object with a select set of attributes (fields and methods) on it.
 
-Python strings, primitives, and numpy.ndarrays will be automatically converted to their Java equivalent when passed/returned to Java.  These Java objects will be equivalent copies, not references to the Python objects.  `Jep.getValue(String)` has support for other some automatic conversions where Python object -> Java object:
+Python strings, primitives, and numpy.ndarrays will be automatically converted to their Java equivalent when passed/returned to Java.  These Java objects will be equivalent copies, not references to the Python objects.  `Jep.getValue(String)` has support for some automatic conversions where Python object -> Java object:
 
 * None -> null
 * PyJClass (wrapped class) -> java.lang.Class
@@ -37,7 +37,7 @@ Python strings, primitives, and numpy.ndarrays will be automatically converted t
 * List -> java.util.ArrayList
 * Tuple -> Collections.unmodifiableList(ArrayList)
 * Dict -> java.util.HashMap
-* Callable -> if Functional Interface, then...
+* Callable -> jep.python.PyCallable
 * numpy.ndarray -> jep.NDArray
 * object -> java.lang.String (This is a last resort where `Jep.getValue(String)` returns `str(pyobject)`.  Do not depend on this behavior, it will change in the future).
 
