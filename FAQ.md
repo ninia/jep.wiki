@@ -31,6 +31,9 @@
 
 * See http://stackoverflow.com/questions/20038789/default-java-library-path for more information.
 
+##### Is Jep available through Maven?
+* The jars are available through Maven, the native library is not.  Look at the [pom.xml](https://github.com/ninia/jep/blob/master/pom.xml) file to find the groupId is black.ninia and the artifactId is jep.
+
 ##### Does Jep work on Android?
   * We haven't tried it yet.  In theory it should possible, but there may be some challenges to overcome.  If you try this, we'd love to hear about it and will gladly accept contributions to make Jep work well on more platforms.
 
