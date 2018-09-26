@@ -67,4 +67,9 @@
  * Other versions of Python may work but they do not receive routine testing and they may require additional effort to ensure that the correct versions of all native libraries can be loaded. If you are having trouble you can try Google or the [Mailing List](https://groups.google.com/d/forum/jep-project) to see if there are other users with a similar setup. Please do not report errors related to the build or loading of libraries on the github issue tracker since it is unlikely that Jep will change to support these variants unless you can provide a patch to do so.
 
 ##### Does Jep work with Scala?
- * Yes.
+* Yes.
+
+##### Can I start new Python threads from Jep?
+* Yes, however there are currently a few limitations
+  1. You must ensure that all Python threads have completed before closing Jep.
+  2. You cannot access Java from any new Python threads.
