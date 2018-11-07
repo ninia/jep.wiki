@@ -24,7 +24,7 @@
   1. Place the shared library where Python has its other shared libraries.  This is usually python/lib with *nix systems and python/dlls with Windows systems.
   1. Set an environment variable that tells Java the directory of the Jep shared library.
       * On Linux, set `LD_LIBRARY_PATH`.
-      * On OS X, set `DY_LD_LIBRARY_PATH`.
+      * On OS X, set `DYLD_LIBRARY_PATH`.
       * On Windows, set `PATH`.
   1. Pass the argument `-Djava.library.path` to your Java process with the location of the Jep shared library.
   1. _New in version 3.8_:  Jep will try harder to find the native library for you if you set the PYTHONHOME environment variable.
