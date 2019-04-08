@@ -27,7 +27,7 @@
       * On OS X, set `DYLD_LIBRARY_PATH`.
       * On Windows, set `PATH`.
   1. Pass the argument `-Djava.library.path` to your Java process with the location of the Jep shared library.
-  1. _New in version 3.8_:  Jep will try harder to find the native library for you if you set the PYTHONHOME environment variable.
+  1. _New in version 3.8_:  Jep will try harder to find the native library for you if you set the PYTHONHOME environment variable. When using Anaconda, set PYTHONHOME to your Anaconda installation directory, e.g. `$(HOME)/anaconda3`.
 
 * See http://stackoverflow.com/questions/20038789/default-java-library-path for more information.
 
