@@ -77,7 +77,7 @@ from java.util import ArrayList, HashMap
 
 a = ArrayList()
 a.add("abc")
-a += "def"
+a += ["def"]
 print(a)
 
 m = HashMap()
