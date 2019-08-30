@@ -9,7 +9,6 @@
     * **Java**
       * Do you need to use CPython modules (e.g. numpy)?
          * **Yes**: Jep is a good fit because we strive to work well with native CPython modules.  [jpy](https://github.com/bcdev/jpy) and [JyNI](http://jyni.org/) are alternatives with support for native modules.
-         * **No**: [Jython](http://www.jython.org/) is typically used but Jep will work well regardless of if you use native modules or not.
     * **Python**
       * Sinces Jep embeds CPython, it can run Python code just like other Python interpreters.  But it cannot be launched from a Python process (_we may add this in the future_).  If you want access to Java from a Python process, consider the following projects:
         * [JPype](http://jpype.sourceforge.net/)
@@ -28,6 +27,7 @@
       * On Windows, set `PATH`.
   1. Pass the argument `-Djava.library.path` to your Java process with the location of the Jep shared library.
   1. _New in version 3.8_:  Jep will try harder to find the native library for you if you set the PYTHONHOME environment variable. When using Anaconda, set PYTHONHOME to your Anaconda installation directory, e.g. `$(HOME)/anaconda3`.
+  1. _New in version 3.9_: You can set the absolute path of the native jep library in code by using `MainInterpreter.setJepLibraryPath(String absolutePath);`
 
 * See http://stackoverflow.com/questions/20038789/default-java-library-path for more information.
 
@@ -38,7 +38,7 @@
   * We haven't tried it yet.  In theory it should possible, but there may be some challenges to overcome.  If you try this, we'd love to hear about it and will gladly accept contributions to make Jep work well on more platforms.
 
 ##### What Java UI frameworks does Jep support?
-  * Jep has been run with Swing and SWT.  We haven't tried JavaFX yet.
+  * Jep has been run with Swing and SWT.
 
 #### Does Jep work with OSGi?
  * Yes.
@@ -62,9 +62,9 @@
 * If you see fatal Python errors when first using Jep, that often implies the `PATH` or `LD_LIBRARY_PATH` environment variables are incorrect or inconsistent.  This is often seen if multiple versions of Python are installed and/or Jep was built with a different version of Python than it is running with.
 
 ##### Does Jep work with alternative Python distributions such as Anaconda, PyPy, Stackless, or Jython?
- * Jep is only officially supported and routinely tested using the CPython reference distribution. There are just too many different combinations of Java, Python, and OS variants to be able to support them all. For Windows and OS X the version available for download from www.python.org is used in development and testing. The default Python on most *nix variants is almost always a compatible CPython build.
+ * Jep is only officially supported and routinely tested using the CPython reference distribution. There are just too many different combinations of Java, Python, and OS variants to be able to support them all. For Windows the versions on AppVeyor are used for development and testing.  For OS X the version available on Travis CI is used for development and testing. The default Python on most *nix variants is almost always a compatible CPython build.
    * Many Jep users have reported Jep works with Anaconda.
- * Other versions of Python may work but they do not receive routine testing and they may require additional effort to ensure that the correct versions of all native libraries can be loaded. If you are having trouble you can try Google or the [Mailing List](https://groups.google.com/d/forum/jep-project) to see if there are other users with a similar setup. Please do not report errors related to the build or loading of libraries on the github issue tracker since it is unlikely that Jep will change to support these variants unless you can provide a patch to do so.
+ * Other versions of Python may work but they do not receive routine testing and they may require additional effort to ensure that the correct versions of all native libraries can be loaded. If you are having trouble you can try Google or the [Mailing List](https://groups.google.com/d/forum/jep-project) to see if there are other users with a similar setup.
 
 ##### Does Jep work with Scala?
 * Yes.
