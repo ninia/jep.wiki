@@ -27,7 +27,7 @@ Using Jep in your application is designed to be easy to intermix Java and Python
 
 **Hello World**
 ```java
-try(Interpreter interp = new SharedInterpreter()) {
+try (Interpreter interp = new SharedInterpreter()) {
     interp.exec("from java.lang import System");
     interp.exec("s = 'Hello World'");
     interp.exec("System.out.println(s)");
@@ -38,7 +38,7 @@ try(Interpreter interp = new SharedInterpreter()) {
 
 **Calling Python methods from Java and getting results**
 ```java
-try(Interpreter interp = new SharedInterpreter()) {
+try (Interpreter interp = new SharedInterpreter()) {
     interp.exec("import somePyModule");
     // any of the following work, these are just pseudo-examples
 
