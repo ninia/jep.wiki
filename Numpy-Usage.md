@@ -6,10 +6,10 @@ Jep supports automatic conversion of Java primitive arrays to numpy.ndarrays.  F
 Sending a Java primitive array into Python as a `numpy.ndarray` is easy using the class `jep.NDArray`.  For example:
 
 ```java
-try(Jep jep = new Jep(new JepConfig().addSharedModules("numpy")) {
+try(SharedInterpreter interp = new SharedInterpreter()) {
    float[] f = new float[] { 1.0f, 2.1f, 3.3f, 4.5f, 5.6f, 6.7f };
    NDArray<float[]> nd = new NDArray<>(f, 3, 2);
-   jep.set("x", nd);
+   interp.set("x", nd);
 }
 ```
 
@@ -50,16 +50,16 @@ In this scenario the information about the ndarray dimensions will not be sent a
 When using an NDArray the memory is not shared between numpy and Java, therefore changes in the array in one language are **not** reflected in the array in the other language. Since Jep 3.7 it is possible to use a DirectNDArray which can be created from a Java NIO buffer object. The Java buffer and the Python ndarray will both use the same memory meaning any changes in one language are immediately visible in the other. For example,
 
 ```java
-try (Jep jep = new Jep()){
+try (SharedInterpreter interp = new SharedInterpreter()){
     FloatBuffer data = ByteBuffer.allocateDirect(6*4).asFloatBuffer();
     DirectNDArray<FloatBuffer> nd = new DirectNDArray<>(data, 6);
-    jep.set("x", nd);
-    jep.eval("x[1] = 700");
+    interp.set("x", nd);
+    interp.exec("x[1] = 700");
     // val will 700 since we set it in python
     float val = data.get(1);
     data.put(4, val + 100);
     // prints 800 since we set in java
-    jep.eval("print(x[4])");
+    interp.exec("print(x[4])");
 }
 ```
 
@@ -67,7 +67,7 @@ try (Jep jep = new Jep()){
 Numpy currently does not support running in an embedded interpreter, though it mostly works.  Since Jep 3.6, you can use the shared modules capability of Jep to work around the known issues.  Since Jep 3.8, you can use the shared interpreter capability to work around the known issues.
 
 Known issues:
-* ~~[Closing a Jep instance/sub-interpreter breaks some numpy methods](https://github.com/ninia/jep/issues/28)~~.  This is the infamous _'NoneType' object is not callable_ error.  You can work around this by using the shared modules capability, using the shared interpreter capability, or by never disposing a Jep sub-interpreter that has imported numpy.
-* [Printing arrays sometimes fails](https://github.com/numpy/numpy/issues/3961).  Like the above issue, you can work around it by using shared modules, shared interpreters, or never disposing a Jep sub-interpreter that has imported numpy.
+* ~~[Closing a SubInterpreter instance breaks some numpy methods](https://github.com/ninia/jep/issues/28)~~.  This is the infamous _'NoneType' object is not callable_ error.  You can work around this by using the shared modules capability, using the shared interpreter capability, or by never closing a SubInterpreter that has imported numpy.
+* [Printing arrays sometimes fails](https://github.com/numpy/numpy/issues/3961).  Like the above issue, you can work around it by using shared modules, shared interpreters, or never closing a SubInterpreter that has imported numpy.
 * [Floating point errors can deadlock](https://github.com/numpy/numpy/issues/5856).  You should not be able to get this error if you are using Jep version 3.8 and above. Jep will throw a JepException about unsafe threading in this scenario.
 * [Tiny memory leak](https://github.com/numpy/numpy/issues/5857).  The leak, if it still exists in current versions of numpy, is tiny.  It was first noticed on much older versions of numpy.  We are still trying to prove it and track it down.
