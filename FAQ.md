@@ -73,3 +73,8 @@
 * Yes, however there are currently a few limitations
   1. You must ensure that all Python threads have completed before closing Jep.
   2. You cannot access Java from any new Python threads.
+
+##### Who is using Jep?
+* NOAA's National Weather Service's [AWIPS II](https://github.com/Unidata/awips2) system.
+* Netflix's [Polynote](https://github.com/polynote/polynote) notebook.
+* Update this wiki with your usage of Jep, or make a note on [issue 217](https://github.com/ninia/jep/issues/217).
