@@ -64,4 +64,4 @@ try (SharedInterpreter interp = new SharedInterpreter()){
 ```
 
 ### Numpy gotchas
-[Numpy does not work in a Python sub-interpreter.](https://mail.python.org/pipermail/python-dev/2019-January/156133.html) The safest way to use Numpy with Jep is to use a SharedInterpreter. Numpy can be used with SubInterpreter if it is included as a shared module in the JepConfig.
+[Numpy does not support Python sub-interpreters.](https://mail.python.org/pipermail/python-dev/2019-January/156133.html) It is recommended to use a SharedInterpreter for applications that import numpy. If SubInterpreter must be used with numpy, it is possible to workaround the problems with sub-interpreters by including numpy in the list of shared modules in the JepConfig.
