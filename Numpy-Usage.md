@@ -64,10 +64,4 @@ try (SharedInterpreter interp = new SharedInterpreter()){
 ```
 
 ### Numpy gotchas
-Numpy currently does not support running in an embedded interpreter, though it mostly works.  Since Jep 3.6, you can use the shared modules capability of Jep to work around the known issues.  Since Jep 3.8, you can use the shared interpreter capability to work around the known issues.
-
-Known issues:
-* ~~[Closing a SubInterpreter instance breaks some numpy methods](https://github.com/ninia/jep/issues/28)~~.  This is the infamous _'NoneType' object is not callable_ error.  You can work around this by using the shared modules capability, using the shared interpreter capability, or by never closing a SubInterpreter that has imported numpy.
-* [Printing arrays sometimes fails](https://github.com/numpy/numpy/issues/3961).  Like the above issue, you can work around it by using shared modules, shared interpreters, or never closing a SubInterpreter that has imported numpy.
-* [Floating point errors can deadlock](https://github.com/numpy/numpy/issues/5856).  You should not be able to get this error if you are using Jep version 3.8 and above. Jep will throw a JepException about unsafe threading in this scenario.
-* [Tiny memory leak](https://github.com/numpy/numpy/issues/5857).  The leak, if it still exists in current versions of numpy, is tiny.  It was first noticed on much older versions of numpy.  We are still trying to prove it and track it down.
+[Numpy does not work in a Python sub-interpreter.](https://mail.python.org/pipermail/python-dev/2019-January/156133.html) The safest way to use Numpy with Jep is to use a SharedInterpreter. Numpy can be used with SubInterpreter if it is included as a shared module in the JepConfig.
