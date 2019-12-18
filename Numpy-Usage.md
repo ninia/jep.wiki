@@ -64,4 +64,4 @@ try (SharedInterpreter interp = new SharedInterpreter()){
 ```
 
 ### Numpy gotchas
-[Numpy does not support Python sub-interpreters.](https://mail.python.org/pipermail/python-dev/2019-January/156133.html) It is recommended to use a [SharedInterpreter](http://ninia.github.io/jep/javadoc/3.9/jep/SharedInterpreter.html) for applications that import numpy. If [SubInterpreter](http://ninia.github.io/jep/javadoc/3.9/jep/SubInterpreter.html) must be used with numpy, it is possible to workaround the problems with sub-interpreters by including numpy in the list of shared modules in the JepConfig.
+[Numpy does not support Python sub-interpreters.](https://mail.python.org/pipermail/python-dev/2019-January/156133.html) It is recommended to use Jep's [SharedInterpreter](http://ninia.github.io/jep/javadoc/3.9/jep/SharedInterpreter.html) for applications that import numpy. If you need to use numpy with Jep's [SubInterpreter](http://ninia.github.io/jep/javadoc/3.9/jep/SubInterpreter.html), it is possible to workaround the numpy problems by including numpy in the list of shared modules in the [JepConfig](http://ninia.github.io/jep/javadoc/3.9/jep/JepConfig.html).
