@@ -1,4 +1,4 @@
-Jep is used on production systems that run significant amounts of Python in servers aiming for 99.999% uptime.  In these situations there are some recommended best practices.
+Jep is used on production systems that run significant amounts of Python in mission critical servers.  In these situations there are some recommended best practices.
 
 ### Memory management
 You can leak Python objects (_or Java objects in Python!_) if you continually create new variables in an interpreter's global scope.  There's a few different techniques you can use to ensure this doesn't happen.  In no particular order:
