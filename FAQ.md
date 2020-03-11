@@ -30,6 +30,7 @@
   1. _New in version 3.9_: You can set the absolute path of the native jep library in code by using `MainInterpreter.setJepLibraryPath(String absolutePath);`
 
 * See http://stackoverflow.com/questions/20038789/default-java-library-path for more information.
+* An example to automatically load the Jep's C library is at https://gist.github.com/vwxyzjn/c054bae6dfa6f80e6c663df70347e238
 
 ##### Is Jep available through Maven?
 * The jars are available through Maven, the native library is not.  Look at the [pom.xml](https://github.com/ninia/jep/blob/master/pom.xml) file to find the groupId is black.ninia and the artifactId is jep.
