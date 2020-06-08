@@ -78,4 +78,5 @@
 ##### Who is using Jep?
 * NOAA's National Weather Service's [AWIPS II](https://github.com/Unidata/awips2) system.
 * Netflix's [Polynote](https://github.com/polynote/polynote) notebook.
+* Splice Machine's [MLManager](https://splicemachine.com/product/ml-manager/)
 * Update this wiki with your usage of Jep, or make a note on [issue 217](https://github.com/ninia/jep/issues/217).
