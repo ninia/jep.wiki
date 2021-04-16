@@ -31,9 +31,9 @@ for g in globals():
       del g
 ```
 
-* Close the Jep interpreters when you are done with them.  THis is easiest using Java try-with-resource, for example:
+* Close the Jep interpreters when you are done with them.  This is easiest using Java try-with-resource, for example:
 ```java
-try(Interpreter interp = new SharedInterpreter()) {
+try(Jep interp = new SharedInterpreter()) {
    // runScript, invoke, exec, and other fun things
 }
 ```
