@@ -12,14 +12,14 @@ The steps to build are rather specific based on the compiler.  We recommend you 
 
  * [Python 2.7 setup](#python-27-msvc-build-setup)
  * [Python 3.3 and 3.4 setup](#python-33-and-34-msvc-build-setup)
- * [Python 3.5 and 3.6 setup](#python-35-and-36-msvc-build-setup)
+ * [Python 3.5 and 3.6 setup](https://linkify.me/7JRBpYM)
 
 
 ## Python 2.7 MSVC++ Build Setup
-This is the easiest way to build Jep with Python 2.7 for Windows.  Microsoft released a compiler specifically for building Python and CPython extensions with Python 2.7.  The compiler is freely available and known as the [Microsoft Visual C++ Compiler for Python 2.7](http://www.microsoft.com/en-us/download/details.aspx?id=44266).  Thankfully this compiler supports both 32-bit and 64-bit.  After downloading and installing the compiler, skip down to the [Running the build](#running-the-build) step.
+This is the easiest way to build Jep with Python 2.7 for Windows.  Microsoft released a compiler specifically for building Python and CPython extensions with Python 2.7.  The compiler is freely available and known as the [Microsoft Visual C++ Compiler for Python 2.7](https://linkify.me/N47D7a1).  Thankfully this compiler supports both 32-bit and 64-bit.  After downloading and installing the compiler, skip down to the [Running the build](#running-the-build) step.
 
 ## Python 2.6 or 2.7 MSVC Build Setup
-The [official Python 2](https://www.python.org/downloads/) was built with Microsoft Visual Studio Express 2008, so that's the official way to build Jep for Python 2.  The compiler is freely available and also known as MSVC 9.0.  You will need to download and install it.  Finding a download link can be difficult, here is one that is working:
+The [official Python 2](https://linkify.me/H4SSVMQ) was built with Microsoft Visual Studio Express 2008, so that's the official way to build Jep for Python 2.  The compiler is freely available and also known as MSVC 9.0.  You will need to download and install it.  Finding a download link can be difficult, here is one that is working:
 * http://go.microsoft.com/?linkid=7729279
 
 If you want to build 32-bit, skip down to the [Running the build](#running-the-build) step.
