@@ -14,7 +14,7 @@ After you've installed Visual Studio, you should be ready to build Jep.  You mig
 
 If you want to install the numpy wheel, use `pip install path/to/wheelfile.whl`.  If you're using virtualenv, make sure you run the pip command after you've activated the virtualenv so numpy installs to the virtualenv.
 
-**To run the build**, open a command prompt (or powershell, git bash, etc) and cd to the jep dir.  Next run `python setup.py build`.  If all goes well you will end up with a build dir with some jars, jep.dll, jep.bat, and a few other files.  Running `python setup.py test` will let you run the unit tests.  Running `python setup.py install` will place the files in their appropriate locations:
+**To run the build**, open a command line terminal (command prompt, powershell, git bash, etc) and cd to the jep dir.  Next run `python setup.py build`.  If all goes well you will end up with a build dir with some jars, jep.dll, jep.bat, and a few other files.  Running `python setup.py test` will let you run the unit tests.  Running `python setup.py install` will place the files in their appropriate locations:
 * Python's Lib/site-packages/jep directory
   * jep *.py files
   * jep jar file
