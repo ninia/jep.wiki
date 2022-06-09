@@ -1,4 +1,5 @@
 * [[Frequently Asked Questions|FAQ]]
+* [[Roadmap|Roadmap]]
 * [[Getting Started|Getting Started]]
 * [[Interactive Console|Interactive Console]]
 * [[How Jep Works|How Jep Works]]
@@ -6,6 +7,7 @@
 * [[Numpy Usage|Numpy Usage]]
 * [[Performance Considerations|Performance Considerations]]
 * [[Jep and the GIL|Jep and the GIL]]
+* [[SharedInterpreter vs SubInterpreter|SharedInterpreter vs SubInterpreter]]
 * Operating System Specifics
     * [[Linux|Linux]] (and other *nix)
     * [[OS X|OS X]]
