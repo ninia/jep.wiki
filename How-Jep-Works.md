@@ -1,5 +1,5 @@
 ### Basics
-Jep uses JNI and the CPython API to start up the Python interpreter inside the JVM.  The initial main interpreter will never be used except to initialize and shut down Python.  When you create an Interpreter instance in Java, either a SubInterpreter or SharedInterpreter, a Python interpreter will be created for that Java Interpreter instance and will remain in memory until the Interpreter instance is closed with `Interpreter.close()`.  The initial main interpreter will remain in the JVM until the JVM exits.
+Jep uses JNI and the CPython API to start up the Python interpreter inside the JVM.   When you create an Interpreter instance in Java, either a SubInterpreter or SharedInterpreter, a Python interpreter will be created for that Java Interpreter instance and will remain in memory until the Interpreter instance is closed with `Interpreter.close()`.  Internally Jep maintains a main interpreter that is only used to initialize and shut down Python. The internal main interpreter will remain in the JVM until the JVM exits.
 
 ### Sandboxed interpreters
 Each Interpreter instance's Python interpreter is sandboxed apart from the other Python interpreters to some degree.  This means a change to the global variables in one interpreter will not be reflected in other interpreters.  However, this rule does not apply to CPython extensions.  There is no way to strictly enforce a CPython extension is implemented in a way that supports sandboxing.  A simple example would be if a CPython extension library has a global static variable that is used throughout the library.  A change to that static variable in one sub-interpreter would affect the other sub-interpreters since it is the same reference in memory.  Note that the same rule applies to Java static variables or singletons.  Since only one exists in the JVM, a change to that static variable will be reflected in all Python sub-interpreters.  See the sections below on _shared modules_ and _shared interpreters_ to see other ways that a module may not be sandboxed into a single interpreter.
@@ -20,18 +20,16 @@ Jep will automatically convert Java primitives, Strings, and jep.NDArrays sent i
 
 A Java object that does not match one of the types listed above will automatically be wrapped as a PyJObject (or one of its related classes).  A PyJObject wraps the reference to the original Java object and presents the Python interpreter with an interface for understanding the object as a Python object.  From the point-of-view of the Python interpreter, a PyJObject is just another Python object with a select set of attributes (fields and methods) on it.
 
+For more detailed discussion about PyJObject and Java Object conversion see the wiki page on [Accessing Java Objects in Python](wiki/Accessing-Java-Objects-in-Python)
+
 Python strings, primitives, and numpy.ndarrays will be automatically converted to their Java equivalent when passed/returned to Java.  These Java objects will be equivalent copies, not references to the Python objects.  `Interpreter.getValue(String)` has support for some automatic conversions where Python object -> Java object:
 
 * None -> null
 * PyJClass (wrapped class) -> java.lang.Class
 * PyJObject (wrapped object) -> java.lang.Object
-* Python 2 Str -> java.lang.String
-* Python 3 Str -> java.lang.String
 * Python 3 Unicode -> java.lang.String
 * True -> java.lang.Boolean
 * False -> java.lang.Boolean
-* Python 2 Int -> java.lang.Integer
-* Python 2 Long -> java.lang.Long
 * Python 3 Int -> java.lang.Long
 * Float -> java.lang.Double
 * List -> java.util.ArrayList
@@ -39,7 +37,7 @@ Python strings, primitives, and numpy.ndarrays will be automatically converted t
 * Dict -> java.util.HashMap
 * Callable -> jep.python.PyCallable
 * numpy.ndarray -> jep.NDArray
-* object -> java.lang.String (This is a last resort where `Interpreter.getValue(String)` returns `str(pyobject)`.  Do not depend on this behavior, it will change in the future).
+* object -> jep.python.PyObject
 
 *Since Jep 3.8*
 
