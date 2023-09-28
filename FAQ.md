@@ -20,13 +20,13 @@
 ##### How do I fix Unsatisfied Link Error: no jep in java.library.path?
 * This error informs you that the Java process cannot find Jep's built C library.  The name of the library is somewhat platform dependent, it is usually **libjep.so** on Linux, **libjep.jnilib** on OS X, and **jep.dll** on Windows.  There are a few different ways to fix the problem:
 
+  1. _New in version 3.8_:  Jep will try harder to find the native library for you if you set the PYTHONHOME environment variable. When using Anaconda, set PYTHONHOME to your Anaconda installation directory, e.g. `$(HOME)/anaconda3`.
   1. Place the shared library where Python has its other shared libraries.  This is usually python/lib with *nix systems and python/dlls with Windows systems.
   1. Set an environment variable that tells Java the directory of the Jep shared library.
       * On Linux, set `LD_LIBRARY_PATH`.
       * On OS X, set `DYLD_LIBRARY_PATH`.
       * On Windows, set `PATH`.
   1. Pass the argument `-Djava.library.path` to your Java process with the location of the Jep shared library.
-  1. _New in version 3.8_:  Jep will try harder to find the native library for you if you set the PYTHONHOME environment variable. When using Anaconda, set PYTHONHOME to your Anaconda installation directory, e.g. `$(HOME)/anaconda3`.
   1. _New in version 3.9_: You can set the absolute path of the native jep library in code by using `MainInterpreter.setJepLibraryPath(String absolutePath);`
 
 * See http://stackoverflow.com/questions/20038789/default-java-library-path for more information.
