@@ -75,6 +75,9 @@
   1. You must ensure that all Python threads have completed before closing Jep.
   2. You cannot access Java from any new Python threads.
 
+##### Is it safe to execute untrusted python expressions with Jep
+* Jep does not provide any sand-boxing of the executed Python so code will have the full power of Python including the ability to read/write files and start new processes. In general executing Python code from jep is as safe as running the code from the eval() function in Python. There are numerous articles and discussions online about how safe eval() is, I find this [stackoverflow post](https://stackoverflow.com/questions/661084/security-of-pythons-eval-on-untrusted-strings) provides a concise explanation and it contains many links for more information.
+
 ##### Who is using Jep?
 * NOAA's National Weather Service's [AWIPS II](https://github.com/Unidata/awips2) system
 * Netflix's [Polynote](https://github.com/polynote/polynote) notebook
