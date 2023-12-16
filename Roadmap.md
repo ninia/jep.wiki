@@ -11,13 +11,13 @@ Keep in mind Jep currently has no paid developers or corporate sponsors so there
 
 # Upcoming Releases
 
-## Jep 4.2
+## Jep 4.3
 
-Jep 4.2 will likely be released in the second half of 2023.
+Depending on the rate of development Jep 4.3 will be released at the end of 2024 or the first half of 2025.
 
-There is no Python 3.12 release schedule yet but we will try to fix any compatibility issues with Python 3.12 before releasing Jep 4.2
+Jep 4.3 will be released after the release of Python 3.13 to ensure compatibility with the new Python version.
 
-Oracle is planning to release a [LTS Version of Java 21 in September 2023](https://www.oracle.com/java/technologies/java-se-support-roadmap.html), we will try to test compatibility with OpenJDK 21 before releasing Jep 3.12.
+Numpy 2.0 is scheduled for release in January of 2024 and has some changes to the C-AI that may impact compatibility with Jep. This will need more investigation. We may need no changes. We may need minor changes in a 4.2.1 or we may require significant changes that require waiting for jep 4.3.
 
 ### New Features
 
