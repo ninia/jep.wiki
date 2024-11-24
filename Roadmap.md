@@ -13,11 +13,9 @@ Keep in mind Jep currently has no paid developers or corporate sponsors so there
 
 ## Jep 4.3
 
-Depending on the rate of development Jep 4.3 will be released at the end of 2024 or the first half of 2025.
+Jep 4.3 is planned for the end of 2025
 
-Jep 4.3 will be released after the release of Python 3.13 to ensure compatibility with the new Python version.
-
-Numpy 2.0 is scheduled for release in January of 2024 and has some changes to the C-AI that may impact compatibility with Jep. This will need more investigation. We may need no changes. We may need minor changes in a 4.2.1 or we may require significant changes that require waiting for jep 4.3.
+Jep 4.3 will be released after the release of Python 3.14 to ensure compatibility with the new Python version.
 
 ### New Features
 
