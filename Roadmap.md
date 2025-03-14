@@ -20,3 +20,8 @@ Jep 4.3 will be released after the release of Python 3.14 to ensure compatibilit
 ### New Features
 
 * We hope to continue to improve compatibility with modern python build tools. Specifically I am concerned about this deprecation warning which indicates we may have trouble building if deprecated features are removed: `jep is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml'`
+* Several significant problems have been found with using sub-interpreters with their own GIL in Jep 4.2(#593 and #599). Jep 4.3 will have better support for sub-interpreters with their own GIL.
+
+## 2026 Release
+
+A release is planned for the end of 2026 to ensure compatibility with Python 3.15. Depending on the level of development activity that release will either be an incremental update of Jep 4.3 or Jep 4.4.
