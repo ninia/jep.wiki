@@ -84,4 +84,4 @@
 * Splice Machine's [MLManager](https://splicemachine.com/product/ml-manager/)
 * [GROBID](https://github.com/kermitt2/grobid/)
 * [WrapPyJ](https://github.com/313hemant313/wrappyj)
-* Update this wiki with your usage of Jep, or make a note on [issue 217](https://github.com/ninia/jep/issues/217).
+* Update this wiki with your usage of Jep!
