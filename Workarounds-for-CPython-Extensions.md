@@ -7,8 +7,8 @@ Most of these errors can be traced to the CPython extension using global static 
 ### Workarounds
 There are workarounds when using Jep that can potentially enable an application to use the functionality of the CPython extension while dodging errors:
 
-1. *New in Jep 3.8* Use SharedInterpreter rather than a plain Jep instance. Shared interpreters avoids the use of sub-interpreters so it is more like the environment that extensions are usually tested with.
-1. *New in Jep 3.6* Include the CPython extension in the set of shared modules when you create a Jep instance. This solves problems that can arise if the extension is initialized more than once.
+1. **Recommended solution**: Use SharedInterpreter rather than a SubInterpreter instance. Shared interpreters avoids the use of sub-interpreters so it is more like the environment that extensions are usually tested with.
+1. _Deprecated solution_: Include the CPython extension in the set of shared modules when you create a SubInterpreter instance. This solves problems that can arise if the extension is initialized more than once. This does not work reliably with Python 3.12 and later versions of Python.
 1. Use a singleton Jep instance.  This prevents other sub-interpreters in the same process from messing up the C variables.  You can potentially use the singleton instance for that one module and have multiple sub-interpreters for other pure Python code.
 1. Use thread pools to reuse Jep instances and never close those Jep instances.  This prevents errors where the module's methods or attributes may be garbage collected or reset when a sub-interpreter shuts down.
 1. Synchronize on Jep calls into Python that use the module.  If the module is not thread safe, you can still attempt multiple sub-interpreters and synchronize when using Python that uses that module.
