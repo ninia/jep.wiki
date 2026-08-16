@@ -36,6 +36,13 @@ In addition to the defined Java methods and fields every PyJObject automatically
 3. Python `__eq__` is mapped to Java `equals()`
 4. A `synchronized()` method is added that returns a ContextManager used for synchronizing with Java
 
+To synchronize on a Java object in the Python interpreter, you should always use Python's **with** keyword to ensure the lock is released.  Below is an example of synchronizing on a Java object in Python:
+
+```python
+with obj.synchronized():
+    # do something here
+```
+
 ## MultiMethods
 
 One of the philosophical differences between Java and Python that Jep must overcome is that Java allows method overloading and Python does not. This means that when a Java Object has multiple methods of the same name there can be only be one Python method.
